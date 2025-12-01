@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  JavaSage Logging Configuration
+
+  This file configures Logback for the CLI application.
+  Settings can be overridden via javasage.yaml or command-line args.
+-->
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <!-- =================================================================== -->
+    <!-- PROPERTIES                                                           -->
+    <!-- =================================================================== -->
+    <property name="LOG_DIR" value="${JAVASAGE_LOG_DIR:-logs}"/>
+    <property name="LOG_FILE" value="${LOG_DIR}/javasage.log"/>
+
+    <!-- Console pattern - concise for CLI -->
+    <property name="CONSOLE_PATTERN" value="%d{HH:mm:ss} %highlight(%-5level) %msg%n"/>
+
+    <!-- File pattern - verbose for debugging -->
+    <property name="FILE_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+
+    <!-- =================================================================== -->
+    <!-- CONSOLE APPENDER                                                     -->
+    <!-- =================================================================== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <!-- Only show WARN and above in console by default -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>${CONSOLE_LOG_LEVEL:-WARN}</level>
+        </filter>
+    </appender>
+
+    <!-- =================================================================== -->
+    <!-- FILE APPENDER (Rolling)                                              -->
+    <!-- =================================================================== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <encoder>
+            <pattern>${FILE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/javasage.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>5</maxHistory>
+            <totalSizeCap>50MB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- =================================================================== -->
+    <!-- LOGGER CONFIGURATION                                                 -->
+    <!-- =================================================================== -->
+
+    <!-- JavaSage packages -->
+    <logger name="io.javasage" level="${JAVASAGE_LOG_LEVEL:-INFO}"/>
+
+    <!-- Reduce noise from dependencies -->
+    <logger name="com.github.javaparser" level="WARN"/>
+    <logger name="okhttp3" level="WARN"/>
+    <logger name="com.fasterxml.jackson" level="WARN"/>
+    <logger name="net.sourceforge.plantuml" level="WARN"/>
+
+    <!-- =================================================================== -->
+    <!-- ROOT LOGGER                                                          -->
+    <!-- =================================================================== -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
