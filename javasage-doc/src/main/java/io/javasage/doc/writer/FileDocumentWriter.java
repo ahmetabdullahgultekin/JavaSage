@@ -15,6 +15,8 @@ import java.nio.file.StandardCopyOption;
  *
  * <p>Writes documentation to the file system.
  *
+ * <p>Security: All paths are validated to prevent path traversal attacks.
+ *
  * @since 1.0.0
  */
 public class FileDocumentWriter implements DocumentWriter {
@@ -30,14 +32,30 @@ public class FileDocumentWriter implements DocumentWriter {
      * @throws IOException if the directory cannot be created
      */
     public FileDocumentWriter(Path outputDirectory) throws IOException {
-        this.outputDirectory = outputDirectory;
-        Files.createDirectories(outputDirectory);
-        log.info("Document writer initialized: {}", outputDirectory);
+        this.outputDirectory = outputDirectory.toAbsolutePath().normalize();
+        Files.createDirectories(this.outputDirectory);
+        log.info("Document writer initialized: {}", this.outputDirectory);
+    }
+
+    /**
+     * Validates that the resolved path is contained within the output directory.
+     * Prevents path traversal attacks (e.g., "../../../etc/passwd").
+     *
+     * @param resolvedPath the resolved absolute path
+     * @throws SecurityException if path escapes the output directory
+     */
+    private void validatePathContainment(Path resolvedPath) {
+        Path normalizedPath = resolvedPath.toAbsolutePath().normalize();
+        if (!normalizedPath.startsWith(outputDirectory)) {
+            throw new SecurityException("Path traversal attempt detected: " + resolvedPath +
+                    " escapes output directory " + outputDirectory);
+        }
     }
 
     @Override
     public void write(String content, Path path) throws IOException {
-        Path fullPath = outputDirectory.resolve(path);
+        Path fullPath = outputDirectory.resolve(path).normalize();
+        validatePathContainment(fullPath);
         Files.createDirectories(fullPath.getParent());
         Files.writeString(fullPath, content, StandardCharsets.UTF_8);
         log.debug("Wrote file: {}", fullPath);
@@ -50,7 +68,8 @@ public class FileDocumentWriter implements DocumentWriter {
 
     @Override
     public void writeBytes(byte[] content, Path path) throws IOException {
-        Path fullPath = outputDirectory.resolve(path);
+        Path fullPath = outputDirectory.resolve(path).normalize();
+        validatePathContainment(fullPath);
         Files.createDirectories(fullPath.getParent());
         Files.write(fullPath, content);
         log.debug("Wrote binary file: {}", fullPath);
@@ -63,7 +82,8 @@ public class FileDocumentWriter implements DocumentWriter {
 
     @Override
     public Path createSubDirectory(String name) throws IOException {
-        Path subDir = outputDirectory.resolve(name);
+        Path subDir = outputDirectory.resolve(name).normalize();
+        validatePathContainment(subDir);
         Files.createDirectories(subDir);
         return subDir;
     }
@@ -74,7 +94,8 @@ public class FileDocumentWriter implements DocumentWriter {
             if (is == null) {
                 throw new IOException("Resource not found: " + resourcePath);
             }
-            Path target = outputDirectory.resolve(targetName);
+            Path target = outputDirectory.resolve(targetName).normalize();
+            validatePathContainment(target);
             Files.createDirectories(target.getParent());
             Files.copy(is, target, StandardCopyOption.REPLACE_EXISTING);
             log.debug("Copied resource to: {}", target);

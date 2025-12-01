@@ -39,6 +39,18 @@ public class SimpleTemplateEngine implements TemplateEngine {
 
     private static final String TEMPLATE_PATH = "/templates/";
 
+    /**
+     * Blocked method names that should never be accessible via template reflection.
+     * These methods could be exploited for security attacks.
+     */
+    private static final java.util.Set<String> BLOCKED_METHODS = java.util.Set.of(
+            "getClass",    // Prevents access to Class object and further reflection
+            "hashCode",    // Not useful for templates, potential fingerprinting
+            "notify",      // Thread manipulation
+            "notifyAll",   // Thread manipulation
+            "wait"         // Thread manipulation
+    );
+
     private final Map<String, String> templates;
 
     /**
@@ -194,14 +206,31 @@ public class SimpleTemplateEngine implements TemplateEngine {
                 Map<String, Object> map = (Map<String, Object>) current;
                 current = map.get(part);
             } else {
-                // Try to get property via reflection
+                // Security: Block access to dangerous methods
+                String methodName = "get" + Character.toUpperCase(part.charAt(0)) + part.substring(1);
+                if (BLOCKED_METHODS.contains(methodName) || BLOCKED_METHODS.contains(part)) {
+                    log.warn("Blocked attempt to access restricted method/property: {}", part);
+                    return null;
+                }
+
+                // Try to get property via reflection (only public getters)
                 try {
-                    var method = current.getClass().getMethod("get" +
-                            Character.toUpperCase(part.charAt(0)) + part.substring(1));
+                    var method = current.getClass().getMethod(methodName);
+                    // Security: Only allow methods that return simple/safe types
+                    Class<?> returnType = method.getReturnType();
+                    if (returnType == Class.class || returnType.getName().startsWith("java.lang.reflect")) {
+                        log.warn("Blocked reflection access attempt via property: {}", part);
+                        return null;
+                    }
                     current = method.invoke(current);
                 } catch (Exception e) {
                     try {
                         var field = current.getClass().getField(part);
+                        // Security: Block fields that expose Class or reflection types
+                        if (field.getType() == Class.class || field.getType().getName().startsWith("java.lang.reflect")) {
+                            log.warn("Blocked reflection access attempt via field: {}", part);
+                            return null;
+                        }
                         current = field.get(current);
                     } catch (Exception e2) {
                         return null;

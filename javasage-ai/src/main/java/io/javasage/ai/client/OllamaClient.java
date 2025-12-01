@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.javasage.api.exception.AIServiceException;
+import io.javasage.ai.security.EndpointValidator;
 import okhttp3.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,6 +31,7 @@ public class OllamaClient {
     private final String baseUrl;
     private final OkHttpClient httpClient;
     private final ObjectMapper objectMapper;
+    private static final EndpointValidator ENDPOINT_VALIDATOR = new EndpointValidator();
 
     /**
      * Creates a new OllamaClient with default settings.
@@ -48,7 +50,15 @@ public class OllamaClient {
      * @param readTimeout       read timeout for generation requests
      */
     public OllamaClient(String baseUrl, Duration connectionTimeout, Duration readTimeout) {
-        this.baseUrl = Objects.requireNonNull(baseUrl, "baseUrl must not be null").replaceAll("/$", "");
+        Objects.requireNonNull(baseUrl, "baseUrl must not be null");
+
+        // Security: Validate endpoint before accepting to prevent SSRF attacks
+        EndpointValidator.ValidationResult validation = ENDPOINT_VALIDATOR.validate(baseUrl);
+        if (!validation.isValid()) {
+            throw new AIServiceException("Invalid or disallowed endpoint URL: " + validation.getMessage());
+        }
+
+        this.baseUrl = baseUrl.replaceAll("/$", "");
         this.httpClient = new OkHttpClient.Builder()
                 .connectTimeout(connectionTimeout)
                 .readTimeout(readTimeout)
