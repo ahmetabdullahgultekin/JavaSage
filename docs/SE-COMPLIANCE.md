@@ -66,6 +66,8 @@ Small, focused interfaces instead of large monolithic ones:
 | `DiagramGenerator`       | 7       | Generate diagrams only    |
 | `DocumentationGenerator` | 6       | Generate docs only        |
 | `CommentGenerator`       | 6       | Generate AI comments only |
+| `LLMProvider`            | 8       | AI text generation only   |
+| `ProgressCallback`       | 1       | Progress reporting only   |
 | `Plugin`                 | 8       | Plugin lifecycle only     |
 | `PluginContext`          | 8       | Plugin runtime context    |
 
@@ -379,30 +381,35 @@ io.javasage.api/
 │   ├── PackageInfo, ProjectInfo
 │   ├── AnalysisResult, CodeMetrics
 │   ├── ClassType, Modifier, DiagramType
+│   ├── SourceLocation         # Code location tracking
+│   ├── Relationship           # UML relationships (inheritance, etc.)
+│   └── DocumentationFormat    # Output format enum
 │
 ├── service/         # Service interfaces
-│   ├── CodeAnalyzer          # Source code analysis
-│   ├── CommentGenerator      # AI-powered comments
-│   ├── DiagramGenerator      # UML diagram generation
-│   └── DocumentationGenerator # Documentation output
+│   ├── CodeAnalyzer           # Source code analysis
+│   ├── CommentGenerator       # AI-powered comments
+│   ├── DiagramGenerator       # UML diagram generation
+│   ├── DocumentationGenerator # Documentation output
+│   ├── LLMProvider            # AI/LLM service abstraction
+│   └── ProgressCallback       # Progress reporting for long operations
 │
 ├── config/          # Configuration DTOs
-│   ├── JavaSageConfig        # Main configuration
-│   ├── AnalysisConfig        # Analysis settings
-│   ├── AIConfig              # AI service settings
-│   └── OutputConfig          # Output settings
+│   ├── JavaSageConfig         # Main configuration
+│   ├── AnalysisConfig         # Analysis settings
+│   ├── AIConfig               # AI service settings
+│   └── OutputConfig           # Output settings
 │
 ├── spi/             # Plugin Service Provider Interface
-│   ├── Plugin                # Plugin lifecycle
-│   ├── PluginContext         # Runtime context
-│   └── PluginException       # Plugin errors
+│   ├── Plugin                 # Plugin lifecycle
+│   ├── PluginContext          # Runtime context
+│   └── PluginException        # Plugin errors
 │
 └── exception/       # Exception hierarchy
-    ├── JavaSageException     # Base exception
-    ├── ParseException        # Parsing errors
-    ├── AnalysisException     # Analysis errors
-    ├── AIServiceException    # AI service errors
-    ├── GenerationException   # Generation errors
+    ├── JavaSageException      # Base exception
+    ├── ParseException         # Parsing errors
+    ├── AnalysisException      # Analysis errors
+    ├── AIServiceException     # AI service errors
+    ├── GenerationException    # Generation errors
     └── ConfigurationException # Config errors
 ```
 
