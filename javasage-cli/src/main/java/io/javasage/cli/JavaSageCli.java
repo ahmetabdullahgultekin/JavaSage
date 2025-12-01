@@ -4,6 +4,7 @@ import io.javasage.cli.command.AnalyzeCommand;
 import io.javasage.cli.command.ConfigCommand;
 import io.javasage.cli.command.DiagramCommand;
 import io.javasage.cli.command.DocCommand;
+import io.javasage.cli.command.VersionCommand;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -27,7 +28,8 @@ import java.util.concurrent.Callable;
                 AnalyzeCommand.class,
                 DiagramCommand.class,
                 DocCommand.class,
-                ConfigCommand.class
+                ConfigCommand.class,
+                VersionCommand.class
         }
 )
 public class JavaSageCli implements Callable<Integer> {

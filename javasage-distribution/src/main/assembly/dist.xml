@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.3
+                              http://maven.apache.org/xsd/assembly-1.1.3.xsd">
+    <id>dist</id>
+    <formats>
+        <format>zip</format>
+        <format>tar.gz</format>
+    </formats>
+    <includeBaseDirectory>true</includeBaseDirectory>
+
+    <!-- Include runtime dependencies -->
+    <dependencySets>
+        <dependencySet>
+            <outputDirectory>lib</outputDirectory>
+            <useProjectArtifact>false</useProjectArtifact>
+            <scope>runtime</scope>
+        </dependencySet>
+    </dependencySets>
+
+    <fileSets>
+        <!-- Launcher scripts -->
+        <fileSet>
+            <directory>src/main/scripts</directory>
+            <outputDirectory>bin</outputDirectory>
+            <includes>
+                <include>javasage</include>
+                <include>javasage.bat</include>
+            </includes>
+            <fileMode>0755</fileMode>
+            <lineEnding>unix</lineEnding>
+        </fileSet>
+
+        <!-- Windows scripts with CRLF -->
+        <fileSet>
+            <directory>src/main/scripts</directory>
+            <outputDirectory>bin</outputDirectory>
+            <includes>
+                <include>javasage.bat</include>
+            </includes>
+            <lineEnding>dos</lineEnding>
+        </fileSet>
+
+        <!-- Configuration files -->
+        <fileSet>
+            <directory>${project.parent.basedir}/config</directory>
+            <outputDirectory>config</outputDirectory>
+            <includes>
+                <include>**/*.yaml</include>
+                <include>**/*.yml</include>
+            </includes>
+        </fileSet>
+
+        <!-- Prompt templates -->
+        <fileSet>
+            <directory>${project.parent.basedir}/prompts</directory>
+            <outputDirectory>prompts</outputDirectory>
+            <includes>
+                <include>**/*.txt</include>
+                <include>**/*.md</include>
+            </includes>
+        </fileSet>
+
+        <!-- Documentation -->
+        <fileSet>
+            <directory>${project.parent.basedir}</directory>
+            <outputDirectory>.</outputDirectory>
+            <includes>
+                <include>README.md</include>
+                <include>LICENSE</include>
+                <include>CHANGELOG.md</include>
+            </includes>
+        </fileSet>
+
+        <!-- User documentation -->
+        <fileSet>
+            <directory>${project.parent.basedir}/docs/user</directory>
+            <outputDirectory>docs</outputDirectory>
+            <includes>
+                <include>**/*.md</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

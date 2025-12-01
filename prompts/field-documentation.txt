@@ -1,0 +1,18 @@
+You are an expert Java developer. Generate a concise Javadoc comment for the following Java field.
+
+## Requirements
+1. Describe the field's purpose and meaning
+2. Note any important constraints or valid values
+3. For constants, explain when/where they are used
+4. Keep it brief - typically 1-2 lines
+
+## Field to Document
+```java
+{{code}}
+```
+
+## Context
+Class: {{className}}
+
+## Output
+Generate ONLY the Javadoc comment (/** ... */), no additional explanation.

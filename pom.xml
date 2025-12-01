@@ -44,6 +44,7 @@
         <module>javasage-diagram</module>
         <module>javasage-doc</module>
         <module>javasage-cli</module>
+        <module>javasage-distribution</module>
     </modules>
 
     <!-- =================================================================== -->

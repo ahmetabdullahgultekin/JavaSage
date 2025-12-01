@@ -204,6 +204,113 @@ public class OllamaClient {
         }
     }
 
+    /**
+     * Generates text with options as a map.
+     *
+     * @param model   the model name
+     * @param prompt  the prompt text
+     * @param options generation options as map
+     * @return the generated text
+     * @throws AIServiceException if generation fails
+     */
+    public String generate(String model, String prompt, Map<String, Object> options) {
+        log.debug("Generating with model: {}, prompt length: {}", model, prompt.length());
+
+        GenerateRequest request = new GenerateRequest();
+        request.model = model;
+        request.prompt = prompt;
+        request.stream = false;
+        request.options = options;
+
+        try {
+            String requestBody = objectMapper.writeValueAsString(request);
+
+            Request httpRequest = new Request.Builder()
+                    .url(baseUrl + "/api/generate")
+                    .post(RequestBody.create(requestBody, JSON))
+                    .build();
+
+            try (Response response = httpClient.newCall(httpRequest).execute()) {
+                if (!response.isSuccessful()) {
+                    throw new AIServiceException("Ollama API error: " + response.code() + " " + response.message());
+                }
+
+                ResponseBody body = response.body();
+                if (body == null) {
+                    throw new AIServiceException("Empty response from Ollama");
+                }
+
+                GenerateResponse generateResponse = objectMapper.readValue(body.string(), GenerateResponse.class);
+                log.debug("Generation complete, response length: {}", generateResponse.response.length());
+
+                return generateResponse.response;
+            }
+        } catch (IOException e) {
+            throw new AIServiceException("Failed to communicate with Ollama: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Generates text with streaming response.
+     *
+     * @param model    the model name
+     * @param prompt   the prompt text
+     * @param options  generation options
+     * @param callback callback for each token
+     * @throws AIServiceException if generation fails
+     */
+    public void generateStreaming(String model, String prompt, Map<String, Object> options,
+                                  StreamCallback callback) {
+        log.debug("Streaming generation with model: {}", model);
+
+        GenerateRequest request = new GenerateRequest();
+        request.model = model;
+        request.prompt = prompt;
+        request.stream = true;
+        request.options = options;
+
+        try {
+            String requestBody = objectMapper.writeValueAsString(request);
+
+            Request httpRequest = new Request.Builder()
+                    .url(baseUrl + "/api/generate")
+                    .post(RequestBody.create(requestBody, JSON))
+                    .build();
+
+            try (Response response = httpClient.newCall(httpRequest).execute()) {
+                if (!response.isSuccessful()) {
+                    throw new AIServiceException("Ollama API error: " + response.code());
+                }
+
+                ResponseBody body = response.body();
+                if (body == null) {
+                    throw new AIServiceException("Empty response from Ollama");
+                }
+
+                // Read streaming response line by line
+                java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(body.byteStream()));
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (!line.isEmpty()) {
+                        GenerateResponse chunk = objectMapper.readValue(line, GenerateResponse.class);
+                        callback.onToken(chunk.response, chunk.done);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new AIServiceException("Failed to stream from Ollama: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Callback interface for streaming responses.
+     */
+    @FunctionalInterface
+    public interface StreamCallback {
+        void onToken(String token, boolean done);
+    }
+
     // Request/Response DTOs
 
     private static class GenerateRequest {
