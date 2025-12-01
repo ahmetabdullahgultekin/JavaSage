@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "Bash(dir /s /b)"
+      "Bash(dir /s /b)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: complete project structure with design and documentation\n\nMulti-Module Maven Project Structure:\n- javasage-api: Core interfaces and model classes\n- javasage-core: Java parsing and analysis\n- javasage-ai: Ollama integration for AI features\n- javasage-diagram: PlantUML/Mermaid diagram generation\n- javasage-doc: Documentation generation\n- javasage-cli: Command-line interface\n\nAPI Module:\n- Immutable model classes with Builder pattern (ClassInfo, MethodInfo, etc.)\n- Service interfaces (CodeAnalyzer, DiagramGenerator, etc.)\n- Exception hierarchy for proper error handling\n\nConfiguration:\n- Comprehensive YAML configuration (config/javasage.yaml)\n- i18n message properties for CLI\n- AI prompt templates for code documentation\n\nDocumentation:\n- Architecture documentation with Pipeline + Plugin design\n- User guide with configuration reference\n- SE-checklist compliance document\n- Contributing guidelines and changelog\n\nSecurity: Designed for 100% local/intranet operation with no external data transmission\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "WebFetch(domain:ollama.com)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
