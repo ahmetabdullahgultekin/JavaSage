@@ -25,7 +25,7 @@ public class ConfigurationException extends JavaSageException {
     /**
      * Constructs a new configuration exception for a specific config key.
      *
-     * @param message the detail message
+     * @param message   the detail message
      * @param configKey the configuration key that caused the error
      */
     public ConfigurationException(String message, String configKey) {
@@ -37,11 +37,18 @@ public class ConfigurationException extends JavaSageException {
      * Constructs a new configuration exception with the specified message and cause.
      *
      * @param message the detail message
-     * @param cause the cause of this exception
+     * @param cause   the cause of this exception
      */
     public ConfigurationException(String message, Throwable cause) {
         super(message, cause);
         this.configKey = null;
+    }
+
+    private static String formatMessage(String message, String configKey) {
+        if (configKey != null && !configKey.isEmpty()) {
+            return String.format("Configuration error for '%s': %s", configKey, message);
+        }
+        return message;
     }
 
     /**
@@ -51,12 +58,5 @@ public class ConfigurationException extends JavaSageException {
      */
     public String getConfigKey() {
         return configKey;
-    }
-
-    private static String formatMessage(String message, String configKey) {
-        if (configKey != null && !configKey.isEmpty()) {
-            return String.format("Configuration error for '%s': %s", configKey, message);
-        }
-        return message;
     }
 }

@@ -38,13 +38,13 @@ We chose **Pipeline Architecture** over Hexagonal Architecture because:
 
 ### SOLID Compliance
 
-| Principle | Application |
-|-----------|-------------|
+| Principle                 | Application                                |
+|---------------------------|--------------------------------------------|
 | **Single Responsibility** | Each module/class has one reason to change |
-| **Open/Closed** | Extend via plugins without modifying core |
-| **Liskov Substitution** | All implementations are interchangeable |
-| **Interface Segregation** | Small, focused interfaces |
-| **Dependency Inversion** | Depend on abstractions (interfaces) |
+| **Open/Closed**           | Extend via plugins without modifying core  |
+| **Liskov Substitution**   | All implementations are interchangeable    |
+| **Interface Segregation** | Small, focused interfaces                  |
+| **Dependency Inversion**  | Depend on abstractions (interfaces)        |
 
 ### Additional Principles
 
@@ -162,15 +162,15 @@ We chose **Pipeline Architecture** over Hexagonal Architecture because:
 
 ### Module Responsibilities
 
-| Module | Responsibility | Dependencies |
-|--------|----------------|--------------|
-| `javasage-api` | Public interfaces, DTOs, exceptions | None |
-| `javasage-core` | Parsing, analysis, configuration | api, JavaParser |
-| `javasage-ai` | LLM integration, prompt management | api, LangChain4j/OkHttp |
-| `javasage-diagram` | Diagram generation | api, PlantUML |
-| `javasage-doc` | Documentation output | api, Mustache |
-| `javasage-cli` | Command-line interface | All above, Picocli |
-| `javasage-distribution` | Assembly and packaging | All above |
+| Module                  | Responsibility                      | Dependencies            |
+|-------------------------|-------------------------------------|-------------------------|
+| `javasage-api`          | Public interfaces, DTOs, exceptions | None                    |
+| `javasage-core`         | Parsing, analysis, configuration    | api, JavaParser         |
+| `javasage-ai`           | LLM integration, prompt management  | api, LangChain4j/OkHttp |
+| `javasage-diagram`      | Diagram generation                  | api, PlantUML           |
+| `javasage-doc`          | Documentation output                | api, Mustache           |
+| `javasage-cli`          | Command-line interface              | All above, Picocli      |
+| `javasage-distribution` | Assembly and packaging              | All above               |
 
 ---
 
@@ -331,11 +331,11 @@ AnalysisResult
 
 ### Allowed Connections (Default)
 
-| Host | Port | Purpose |
-|------|------|---------|
-| `localhost` | 11434 | Ollama API |
-| `127.0.0.1` | 11434 | Ollama API |
-| `::1` | 11434 | Ollama API (IPv6) |
+| Host        | Port  | Purpose           |
+|-------------|-------|-------------------|
+| `localhost` | 11434 | Ollama API        |
+| `127.0.0.1` | 11434 | Ollama API        |
+| `::1`       | 11434 | Ollama API (IPv6) |
 
 Additional intranet hosts can be configured in `javasage.yaml`.
 
@@ -381,15 +381,15 @@ Additional intranet hosts can be configured in `javasage.yaml`.
 
 ### Configuration Categories
 
-| Category | File/Section | Purpose |
-|----------|--------------|---------|
-| Security | `security.*` | Allowed hosts, telemetry |
-| AI | `ai.*` | Ollama settings, model, prompts |
-| Analysis | `analysis.*` | Parser settings, include/exclude |
-| Diagrams | `diagrams.*` | PlantUML, Mermaid settings |
-| Documentation | `documentation.*` | Output formats, templates |
-| CLI | `cli.*` | Verbosity, colors |
-| Logging | `logging.*` | Log levels, file paths |
+| Category      | File/Section      | Purpose                          |
+|---------------|-------------------|----------------------------------|
+| Security      | `security.*`      | Allowed hosts, telemetry         |
+| AI            | `ai.*`            | Ollama settings, model, prompts  |
+| Analysis      | `analysis.*`      | Parser settings, include/exclude |
+| Diagrams      | `diagrams.*`      | PlantUML, Mermaid settings       |
+| Documentation | `documentation.*` | Output formats, templates        |
+| CLI           | `cli.*`           | Verbosity, colors                |
+| Logging       | `logging.*`       | Log levels, file paths           |
 
 ---
 
@@ -435,12 +435,12 @@ Additional intranet hosts can be configured in `javasage.yaml`.
 
 ### Plugin Types
 
-| Type | Interface | Purpose |
-|------|-----------|---------|
-| Analyzer | `CodeAnalyzer` | Custom code analysis |
-| Generator | `DiagramGenerator` | Custom diagram types |
-| Formatter | `DocumentationGenerator` | Custom output formats |
-| AI Provider | `LLMProvider` | Alternative AI backends |
+| Type        | Interface                | Purpose                 |
+|-------------|--------------------------|-------------------------|
+| Analyzer    | `CodeAnalyzer`           | Custom code analysis    |
+| Generator   | `DiagramGenerator`       | Custom diagram types    |
+| Formatter   | `DocumentationGenerator` | Custom output formats   |
+| AI Provider | `LLMProvider`            | Alternative AI backends |
 
 ---
 
@@ -643,12 +643,12 @@ javasage check --source ./project --format json --output ./report.json
 
 ### Future Phases (Ideas)
 
-| Phase | Feature | Description |
-|-------|---------|-------------|
-| Phase 3 | IDE Integration | VS Code / IntelliJ plugins |
-| Phase 4 | CI/CD Integration | GitHub Actions, GitLab CI support |
-| Phase 5 | Historical Analysis | Track quality metrics over time |
-| Phase 6 | Team Dashboards | Web UI for team code quality |
+| Phase   | Feature             | Description                       |
+|---------|---------------------|-----------------------------------|
+| Phase 3 | IDE Integration     | VS Code / IntelliJ plugins        |
+| Phase 4 | CI/CD Integration   | GitHub Actions, GitLab CI support |
+| Phase 5 | Historical Analysis | Track quality metrics over time   |
+| Phase 6 | Team Dashboards     | Web UI for team code quality      |
 
 ---
 

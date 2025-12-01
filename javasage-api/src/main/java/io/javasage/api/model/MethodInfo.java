@@ -40,6 +40,15 @@ public final class MethodInfo {
         this.constructor = builder.constructor;
     }
 
+    /**
+     * Creates a new builder for MethodInfo.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getName() {
         return name;
     }
@@ -118,8 +127,8 @@ public final class MethodInfo {
 
         // Modifiers
         String modifierStr = modifiers.stream()
-            .map(Modifier::getKeyword)
-            .collect(Collectors.joining(" "));
+                .map(Modifier::getKeyword)
+                .collect(Collectors.joining(" "));
         if (!modifierStr.isEmpty()) {
             sb.append(modifierStr).append(" ");
         }
@@ -140,8 +149,8 @@ public final class MethodInfo {
         // Parameters
         sb.append("(");
         sb.append(parameters.stream()
-            .map(ParameterInfo::toSourceString)
-            .collect(Collectors.joining(", ")));
+                .map(ParameterInfo::toSourceString)
+                .collect(Collectors.joining(", ")));
         sb.append(")");
 
         // Exceptions
@@ -159,17 +168,8 @@ public final class MethodInfo {
      */
     public String getParametersAsString() {
         return parameters.stream()
-            .map(p -> p.getType() + " " + p.getName())
-            .collect(Collectors.joining(", "));
-    }
-
-    /**
-     * Creates a new builder for MethodInfo.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
+                .map(p -> p.getType() + " " + p.getName())
+                .collect(Collectors.joining(", "));
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class MethodInfo {
         if (o == null || getClass() != o.getClass()) return false;
         MethodInfo that = (MethodInfo) o;
         return Objects.equals(name, that.name) &&
-               Objects.equals(parameters, that.parameters);
+                Objects.equals(parameters, that.parameters);
     }
 
     @Override
@@ -207,7 +207,8 @@ public final class MethodInfo {
         private String generatedComment;
         private boolean constructor;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder name(String name) {
             this.name = name;

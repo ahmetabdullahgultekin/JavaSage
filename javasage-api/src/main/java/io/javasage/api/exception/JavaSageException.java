@@ -23,7 +23,7 @@ public class JavaSageException extends RuntimeException {
      * Constructs a new JavaSage exception with the specified message and cause.
      *
      * @param message the detail message
-     * @param cause the cause of this exception
+     * @param cause   the cause of this exception
      */
     public JavaSageException(String message, Throwable cause) {
         super(message, cause);

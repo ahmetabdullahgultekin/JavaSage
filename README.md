@@ -25,7 +25,8 @@
 
 ## Overview
 
-JavaSage is a self-hosted, security-first tool that automatically analyzes your Java projects and generates comprehensive documentation. All processing happens locally - your code never leaves your machine.
+JavaSage is a self-hosted, security-first tool that automatically analyzes your Java projects and generates
+comprehensive documentation. All processing happens locally - your code never leaves your machine.
 
 ### What JavaSage Does
 
@@ -59,16 +60,16 @@ JavaSage is a self-hosted, security-first tool that automatically analyzes your 
 
 ## Features
 
-| Feature | Description | Status |
-|---------|-------------|--------|
-| **Code Parsing** | Deep AST-based Java analysis | Planned |
-| **AI Comments** | Local LLM-powered documentation | Planned |
-| **Class Diagrams** | PlantUML diagram generation | Planned |
-| **Package Diagrams** | Architecture visualization | Planned |
-| **Markdown Docs** | Clean, readable documentation | Planned |
-| **HTML Docs** | Searchable web documentation | Planned |
-| **Code Metrics** | Complexity, LOC, dependencies | Planned |
-| **CLI Interface** | Developer-friendly commands | Planned |
+| Feature              | Description                     | Status  |
+|----------------------|---------------------------------|---------|
+| **Code Parsing**     | Deep AST-based Java analysis    | Planned |
+| **AI Comments**      | Local LLM-powered documentation | Planned |
+| **Class Diagrams**   | PlantUML diagram generation     | Planned |
+| **Package Diagrams** | Architecture visualization      | Planned |
+| **Markdown Docs**    | Clean, readable documentation   | Planned |
+| **HTML Docs**        | Searchable web documentation    | Planned |
+| **Code Metrics**     | Complexity, LOC, dependencies   | Planned |
+| **CLI Interface**    | Developer-friendly commands     | Planned |
 
 ---
 
@@ -76,11 +77,11 @@ JavaSage is a self-hosted, security-first tool that automatically analyzes your 
 
 ### Prerequisites
 
-| Requirement | Version | Download |
-|-------------|---------|----------|
-| Java | 21+ | [Adoptium](https://adoptium.net/) |
-| Maven | 3.9+ | [Maven](https://maven.apache.org/download.cgi) |
-| Ollama | Latest | [Ollama](https://ollama.com/download) |
+| Requirement | Version | Download                                       |
+|-------------|---------|------------------------------------------------|
+| Java        | 21+     | [Adoptium](https://adoptium.net/)              |
+| Maven       | 3.9+    | [Maven](https://maven.apache.org/download.cgi) |
+| Ollama      | Latest  | [Ollama](https://ollama.com/download)          |
 
 ### Installation (One-Time Setup)
 
@@ -163,13 +164,13 @@ For complete usage guide, see [Quick Start Guide](docs/user-guide/quick-start.md
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| [Quick Start Guide](docs/user-guide/quick-start.md) | Get started in 5 minutes |
-| [CLI Reference](docs/user-guide/cli-reference.md) | Complete command reference |
-| [User Guide](docs/user-guide/README.md) | Detailed usage guide |
-| [Configuration](docs/user-guide/configuration.md) | All configuration options |
-| [Architecture](docs/architecture/README.md) | System design and roadmap |
+| Document                                            | Description                |
+|-----------------------------------------------------|----------------------------|
+| [Quick Start Guide](docs/user-guide/quick-start.md) | Get started in 5 minutes   |
+| [CLI Reference](docs/user-guide/cli-reference.md)   | Complete command reference |
+| [User Guide](docs/user-guide/README.md)             | Detailed usage guide       |
+| [Configuration](docs/user-guide/configuration.md)   | All configuration options  |
+| [Architecture](docs/architecture/README.md)         | System design and roadmap  |
 
 ---
 
@@ -193,14 +194,14 @@ JavaSage follows a **modular pipeline architecture** with clear separation of co
 
 ### Modules
 
-| Module | Purpose |
-|--------|---------|
-| `javasage-api` | Public interfaces and DTOs |
-| `javasage-core` | Parsing and analysis engine |
-| `javasage-ai` | AI/LLM integration (Ollama) |
+| Module             | Purpose                                |
+|--------------------|----------------------------------------|
+| `javasage-api`     | Public interfaces and DTOs             |
+| `javasage-core`    | Parsing and analysis engine            |
+| `javasage-ai`      | AI/LLM integration (Ollama)            |
 | `javasage-diagram` | Diagram generation (PlantUML, Mermaid) |
-| `javasage-doc` | Documentation output (HTML, Markdown) |
-| `javasage-cli` | Command-line interface |
+| `javasage-doc`     | Documentation output (HTML, Markdown)  |
+| `javasage-cli`     | Command-line interface                 |
 
 ---
 
@@ -210,13 +211,13 @@ JavaSage features a **flexible model selection system** with hardware-optimized 
 
 ### Model Profiles
 
-| Profile | Model | VRAM | RAM | Quality | Best For |
-|---------|-------|------|-----|---------|----------|
-| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Low-end hardware, fast results |
-| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Most users |
-| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Better documentation quality |
-| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | Latest MoE, agentic tasks |
-| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+| Profile        | Model             | VRAM   | RAM   | Quality | Best For                       |
+|----------------|-------------------|--------|-------|---------|--------------------------------|
+| `lightweight`  | qwen2.5-coder:3b  | ~3 GB  | 8 GB  | ★★★☆☆   | Low-end hardware, fast results |
+| `balanced`     | qwen2.5-coder:7b  | ~6 GB  | 16 GB | ★★★★☆   | **Default** - Most users       |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★   | Better documentation quality   |
+| `high-end`     | qwen3-coder:30b   | ~18 GB | 32 GB | ★★★★★   | Latest MoE, agentic tasks      |
+| `maximum`      | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+  | Best possible quality          |
 
 ### Quick Model Setup
 
@@ -289,13 +290,13 @@ See [Configuration Guide](docs/user-guide/configuration.md) for all options.
 
 Choose based on your hardware:
 
-| Profile | Model | RAM | VRAM | Quality |
-|---------|-------|-----|------|---------|
-| `lightweight` | qwen2.5-coder:3b | 8 GB | ~3 GB | ★★★☆☆ |
-| `balanced` | qwen2.5-coder:7b | 16 GB | ~6 GB | ★★★★☆ |
-| `high-quality` | qwen2.5-coder:14b | 32 GB | ~12 GB | ★★★★★ |
-| `high-end` | qwen3-coder:30b | 32 GB | ~18 GB | ★★★★★ |
-| `maximum` | qwen2.5-coder:32b | 64 GB | ~24 GB | ★★★★★+ |
+| Profile        | Model             | RAM   | VRAM   | Quality |
+|----------------|-------------------|-------|--------|---------|
+| `lightweight`  | qwen2.5-coder:3b  | 8 GB  | ~3 GB  | ★★★☆☆   |
+| `balanced`     | qwen2.5-coder:7b  | 16 GB | ~6 GB  | ★★★★☆   |
+| `high-quality` | qwen2.5-coder:14b | 32 GB | ~12 GB | ★★★★★   |
+| `high-end`     | qwen3-coder:30b   | 32 GB | ~18 GB | ★★★★★   |
+| `maximum`      | qwen2.5-coder:32b | 64 GB | ~24 GB | ★★★★★+  |
 
 - **CPU**: Intel i5/AMD Ryzen 5 or better
 - **GPU**: NVIDIA/AMD with sufficient VRAM (see table above)

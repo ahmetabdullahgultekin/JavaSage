@@ -6,12 +6,12 @@ Get started with JavaSage in 5 minutes.
 
 Before using JavaSage, ensure you have:
 
-| Requirement | Version | Check Command |
-|-------------|---------|---------------|
-| Java | 21+ | `java --version` |
-| Maven | 3.9+ | `mvn --version` |
-| Ollama | Latest | `ollama --version` |
-| AI Model | Any supported | `ollama list` |
+| Requirement | Version       | Check Command      |
+|-------------|---------------|--------------------|
+| Java        | 21+           | `java --version`   |
+| Maven       | 3.9+          | `mvn --version`    |
+| Ollama      | Latest        | `ollama --version` |
+| AI Model    | Any supported | `ollama list`      |
 
 ---
 
@@ -54,12 +54,14 @@ ollama list
 ### Step 4: Create Convenient Alias (Optional)
 
 **Windows (PowerShell profile):**
+
 ```powershell
 # Add to $PROFILE
 function javasage { java -jar "C:\path\to\javasage-cli\target\javasage-cli-1.0.0-SNAPSHOT.jar" $args }
 ```
 
 **Linux/macOS:**
+
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
 alias javasage="java -jar /path/to/javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar"
@@ -280,40 +282,40 @@ javasage analyze --source ./src/main/java --output ./docs --ai-comments
 
 ### Main Commands
 
-| Command | Description |
-|---------|-------------|
+| Command            | Description                                  |
+|--------------------|----------------------------------------------|
 | `javasage analyze` | Full analysis: docs + diagrams + AI comments |
-| `javasage diagram` | Generate only diagrams |
-| `javasage doc` | Generate only documentation (no diagrams) |
-| `javasage config` | Configuration utilities |
+| `javasage diagram` | Generate only diagrams                       |
+| `javasage doc`     | Generate only documentation (no diagrams)    |
+| `javasage config`  | Configuration utilities                      |
 
 ### Global Options
 
-| Option | Description |
-|--------|-------------|
-| `-s, --source <path>` | Source directory to analyze (required) |
+| Option                | Description                                   |
+|-----------------------|-----------------------------------------------|
+| `-s, --source <path>` | Source directory to analyze (required)        |
 | `-o, --output <path>` | Output directory (default: `./javasage-docs`) |
-| `-c, --config <file>` | Configuration file path |
-| `-v, --verbose` | Enable verbose output |
-| `--help` | Show help message |
-| `--version` | Show version |
+| `-c, --config <file>` | Configuration file path                       |
+| `-v, --verbose`       | Enable verbose output                         |
+| `--help`              | Show help message                             |
+| `--version`           | Show version                                  |
 
 ### AI Options
 
-| Option | Description |
-|--------|-------------|
-| `--ai-comments` | Enable AI-powered comment generation |
+| Option                   | Description                                                                     |
+|--------------------------|---------------------------------------------------------------------------------|
+| `--ai-comments`          | Enable AI-powered comment generation                                            |
 | `--model-profile <name>` | Model profile: `lightweight`, `balanced`, `high-quality`, `high-end`, `maximum` |
-| `--model <name>` | Direct model name (e.g., `qwen2.5-coder:14b`) |
-| `--no-ai` | Disable AI features entirely |
+| `--model <name>`         | Direct model name (e.g., `qwen2.5-coder:14b`)                                   |
+| `--no-ai`                | Disable AI features entirely                                                    |
 
 ### Output Options
 
-| Option | Description |
-|--------|-------------|
-| `--formats <list>` | Output formats: `html`, `markdown`, `all` |
+| Option              | Description                                      |
+|---------------------|--------------------------------------------------|
+| `--formats <list>`  | Output formats: `html`, `markdown`, `all`        |
 | `--diagrams <type>` | Diagram types: `class`, `package`, `all`, `none` |
-| `--packages <list>` | Specific packages to analyze (comma-separated) |
+| `--packages <list>` | Specific packages to analyze (comma-separated)   |
 
 ---
 

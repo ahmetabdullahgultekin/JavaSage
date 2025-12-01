@@ -25,7 +25,7 @@ public class AIServiceException extends JavaSageException {
     /**
      * Constructs a new AI service exception indicating if retry is possible.
      *
-     * @param message the detail message
+     * @param message   the detail message
      * @param retriable true if the operation can be retried
      */
     public AIServiceException(String message, boolean retriable) {
@@ -37,7 +37,7 @@ public class AIServiceException extends JavaSageException {
      * Constructs a new AI service exception with the specified message and cause.
      *
      * @param message the detail message
-     * @param cause the cause of this exception
+     * @param cause   the cause of this exception
      */
     public AIServiceException(String message, Throwable cause) {
         super(message, cause);
@@ -47,9 +47,9 @@ public class AIServiceException extends JavaSageException {
     /**
      * Constructs a new AI service exception with retriable flag and cause.
      *
-     * @param message the detail message
+     * @param message   the detail message
      * @param retriable true if the operation can be retried
-     * @param cause the cause of this exception
+     * @param cause     the cause of this exception
      */
     public AIServiceException(String message, boolean retriable, Throwable cause) {
         super(message, cause);

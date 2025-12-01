@@ -49,6 +49,15 @@ public final class ClassInfo {
         this.sourceCode = builder.sourceCode;
     }
 
+    /**
+     * Creates a new builder for ClassInfo.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getName() {
         return name;
     }
@@ -157,15 +166,6 @@ public final class ClassInfo {
         return List.copyOf(allMethods);
     }
 
-    /**
-     * Creates a new builder for ClassInfo.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -205,7 +205,8 @@ public final class ClassInfo {
         private String generatedSummary;
         private String sourceCode;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder name(String name) {
             this.name = name;

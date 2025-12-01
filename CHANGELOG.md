@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Initial project structure with multi-module Maven setup
 - Project documentation (README, CONTRIBUTING, LICENSE)
 - Architecture documentation with development roadmap
@@ -15,27 +16,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API module with core interfaces and model classes
 - SE-checklist compliance documentation
 - **Flexible Model Selection System**:
-  - Hardware-optimized profiles (lightweight, balanced, high-quality, high-end, maximum)
-  - CLI flags: `--model-profile`, `--model`, `--auto-detect-model`
-  - Fallback chain for graceful degradation
-  - Supported models registry with metadata
-  - Default: Qwen2.5-Coder (88.4% HumanEval benchmark)
+    - Hardware-optimized profiles (lightweight, balanced, high-quality, high-end, maximum)
+    - CLI flags: `--model-profile`, `--model`, `--auto-detect-model`
+    - Fallback chain for graceful degradation
+    - Supported models registry with metadata
+    - Default: Qwen2.5-Coder (88.4% HumanEval benchmark)
 - Prompt templates for AI-powered documentation
 - i18n message properties for CLI
 
 ### Changed
+
 - Replaced CodeLlama default with Qwen2.5-Coder (better benchmarks)
 
 ### Deprecated
+
 - Nothing yet
 
 ### Removed
+
 - Nothing yet
 
 ### Fixed
+
 - Nothing yet
 
 ### Security
+
 - 100% local processing design - no external data transmission
 - Allowed hosts whitelist for AI connections
 - No telemetry or data collection
@@ -47,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned: [1.0.0] - Phase 1: Core Documentation Engine
 
 #### Features
+
 - Java source code parsing with JavaParser
 - AI-powered comment generation via Ollama
 - Flexible model selection with hardware profiles
@@ -60,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned: [2.0.0] - Phase 2: SE-Checklist Analysis
 
 #### Features
+
 - SOLID principles compliance analysis
 - Code smell detection (God Object, Long Method, etc.)
 - Anti-pattern identification
@@ -73,18 +81,19 @@ See [Architecture Roadmap](docs/architecture/README.md#development-roadmap) for 
 
 ### Future Phases (Ideas)
 
-| Phase | Feature | Status |
-|-------|---------|--------|
-| Phase 3 | IDE Integration (VS Code, IntelliJ) | Idea |
-| Phase 4 | CI/CD Integration (GitHub Actions) | Idea |
-| Phase 5 | Historical Analysis (Quality Trends) | Idea |
-| Phase 6 | Team Dashboards (Web UI) | Idea |
+| Phase   | Feature                              | Status |
+|---------|--------------------------------------|--------|
+| Phase 3 | IDE Integration (VS Code, IntelliJ)  | Idea   |
+| Phase 4 | CI/CD Integration (GitHub Actions)   | Idea   |
+| Phase 5 | Historical Analysis (Quality Trends) | Idea   |
+| Phase 6 | Team Dashboards (Web UI)             | Idea   |
 
 ---
 
 ## Release Notes Format
 
 Each release includes:
+
 - **Added**: New features
 - **Changed**: Changes in existing functionality
 - **Deprecated**: Features to be removed in future

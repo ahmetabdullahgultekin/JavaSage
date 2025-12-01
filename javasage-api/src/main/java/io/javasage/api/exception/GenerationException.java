@@ -24,7 +24,7 @@ public class GenerationException extends JavaSageException {
      * Constructs a new generation exception with the specified message and cause.
      *
      * @param message the detail message
-     * @param cause the cause of this exception
+     * @param cause   the cause of this exception
      */
     public GenerationException(String message, Throwable cause) {
         super(message, cause);

@@ -27,6 +27,15 @@ public final class ProjectInfo {
         this.description = builder.description;
     }
 
+    /**
+     * Creates a new builder for ProjectInfo.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getName() {
         return name;
     }
@@ -68,8 +77,8 @@ public final class ProjectInfo {
      */
     public int getTotalClassCount() {
         return packages.stream()
-            .mapToInt(PackageInfo::getTotalClassCount)
-            .sum();
+                .mapToInt(PackageInfo::getTotalClassCount)
+                .sum();
     }
 
     /**
@@ -89,22 +98,13 @@ public final class ProjectInfo {
         return count;
     }
 
-    /**
-     * Creates a new builder for ProjectInfo.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         ProjectInfo that = (ProjectInfo) o;
         return Objects.equals(name, that.name) &&
-               Objects.equals(basePath, that.basePath);
+                Objects.equals(basePath, that.basePath);
     }
 
     @Override
@@ -115,7 +115,7 @@ public final class ProjectInfo {
     @Override
     public String toString() {
         return String.format("Project[%s, %d packages, %d classes]",
-            name, getTotalPackageCount(), getTotalClassCount());
+                name, getTotalPackageCount(), getTotalClassCount());
     }
 
     /**
@@ -127,7 +127,8 @@ public final class ProjectInfo {
         private List<PackageInfo> packages;
         private String description;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder name(String name) {
             this.name = name;

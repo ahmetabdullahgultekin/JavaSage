@@ -57,22 +57,27 @@ io.javasage.api
 ```java
 public interface CodeAnalyzer {
     AnalysisResult analyze(Path sourcePath, AnalysisConfiguration config);
+
     boolean supports(Path path);
 }
 
 public interface DiagramGenerator {
     void generate(AnalysisResult result, DiagramConfiguration config, Path outputPath);
+
     Set<DiagramType> supportedTypes();
 }
 
 public interface DocumentationGenerator {
     void generate(AnalysisResult result, DocumentationConfiguration config, Path outputPath);
+
     String getFormat(); // "html", "markdown", etc.
 }
 
 public interface CommentGenerator {
     String generateMethodComment(MethodInfo method);
+
     String generateClassComment(ClassInfo classInfo);
+
     String generatePackageComment(PackageInfo packageInfo);
 }
 ```
@@ -137,7 +142,9 @@ public class JavaSourceParser implements CodeAnalyzer {
 
 public class ConfigurationLoader {
     public JavaSageConfiguration load(Path configPath);
+
     public JavaSageConfiguration loadWithDefaults();
+
     public JavaSageConfiguration merge(JavaSageConfiguration... configs);
 }
 ```
@@ -180,8 +187,11 @@ io.javasage.ai
 ```java
 public interface LLMProvider {
     String generate(String prompt);
+
     String generate(String prompt, GenerationOptions options);
+
     boolean isAvailable();
+
     String getModelName();
 }
 
@@ -203,9 +213,9 @@ public class AICommentService implements CommentGenerator {
     @Override
     public String generateMethodComment(MethodInfo method) {
         String prompt = prompts.get("method-comment")
-            .with("methodName", method.getName())
-            .with("body", method.getBody())
-            .build();
+                .with("methodName", method.getName())
+                .with("body", method.getBody())
+                .build();
         return provider.generate(prompt);
     }
 }
@@ -245,12 +255,12 @@ public class PlantUmlGenerator implements DiagramGenerator {
 
     @Override
     public void generate(AnalysisResult result,
-                        DiagramConfiguration config,
-                        Path outputPath) {
+                         DiagramConfiguration config,
+                         Path outputPath) {
         for (PackageInfo pkg : result.getProject().getPackages()) {
             String uml = new ClassDiagramBuilder(config)
-                .addPackage(pkg)
-                .build();
+                    .addPackage(pkg)
+                    .build();
             render(uml, outputPath.resolve(pkg.getName() + ".png"));
         }
     }
@@ -294,8 +304,8 @@ public class MarkdownDocGenerator implements DocumentationGenerator {
 
     @Override
     public void generate(AnalysisResult result,
-                        DocumentationConfiguration config,
-                        Path outputPath) {
+                         DocumentationConfiguration config,
+                         Path outputPath) {
         ProjectViewModel viewModel = createViewModel(result);
         String content = templateEngine.render("project.mustache", viewModel);
         writer.write(outputPath.resolve("README.md"), content);
@@ -340,10 +350,11 @@ io.javasage.cli
 ### Key Classes
 
 ```java
+
 @Command(name = "javasage",
-         description = "AI-powered Java documentation tool",
-         mixinStandardHelpOptions = true,
-         version = "1.0.0")
+        description = "AI-powered Java documentation tool",
+        mixinStandardHelpOptions = true,
+        version = "1.0.0")
 public class JavaSageCli implements Runnable {
 
     @Option(names = {"-v", "--verbose"})
@@ -351,11 +362,11 @@ public class JavaSageCli implements Runnable {
 
     public static void main(String[] args) {
         int exitCode = new CommandLine(new JavaSageCli())
-            .addSubcommand("analyze", new AnalyzeCommand())
-            .addSubcommand("diagram", new DiagramCommand())
-            .addSubcommand("doc", new DocCommand())
-            .addSubcommand("config", new ConfigCommand())
-            .execute(args);
+                .addSubcommand("analyze", new AnalyzeCommand())
+                .addSubcommand("diagram", new DiagramCommand())
+                .addSubcommand("doc", new DocCommand())
+                .addSubcommand("config", new ConfigCommand())
+                .execute(args);
         System.exit(exitCode);
     }
 }
@@ -438,11 +449,11 @@ Maven reactor builds modules in this order:
 
 ## Testing Strategy
 
-| Module | Test Focus |
-|--------|------------|
-| api | Model serialization, equality |
-| core | Parsing accuracy, config loading |
-| ai | Provider mocking, prompt building |
-| diagram | Output format validation |
-| doc | Template rendering |
-| cli | Command execution, argument parsing |
+| Module  | Test Focus                          |
+|---------|-------------------------------------|
+| api     | Model serialization, equality       |
+| core    | Parsing accuracy, config loading    |
+| ai      | Provider mocking, prompt building   |
+| diagram | Output format validation            |
+| doc     | Template rendering                  |
+| cli     | Command execution, argument parsing |

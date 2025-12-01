@@ -21,10 +21,10 @@ public final class ParameterInfo {
     /**
      * Creates a new parameter info.
      *
-     * @param name the parameter name
-     * @param type the parameter type
+     * @param name        the parameter name
+     * @param type        the parameter type
      * @param annotations annotations on this parameter
-     * @param varArgs true if this is a varargs parameter
+     * @param varArgs     true if this is a varargs parameter
      */
     public ParameterInfo(String name, String type, List<String> annotations, boolean varArgs) {
         this.name = Objects.requireNonNull(name, "name must not be null");
@@ -83,9 +83,9 @@ public final class ParameterInfo {
         if (o == null || getClass() != o.getClass()) return false;
         ParameterInfo that = (ParameterInfo) o;
         return varArgs == that.varArgs &&
-               Objects.equals(name, that.name) &&
-               Objects.equals(type, that.type) &&
-               Objects.equals(annotations, that.annotations);
+                Objects.equals(name, that.name) &&
+                Objects.equals(type, that.type) &&
+                Objects.equals(annotations, that.annotations);
     }
 
     @Override

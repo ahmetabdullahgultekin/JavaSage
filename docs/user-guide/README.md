@@ -4,11 +4,11 @@ Complete guide for installing, configuring, and using JavaSage.
 
 ## Related Documentation
 
-| Document | Description |
-|----------|-------------|
-| [Quick Start Guide](quick-start.md) | Get started in 5 minutes |
-| [CLI Reference](cli-reference.md) | Complete command reference |
-| [Configuration Reference](configuration.md) | All configuration options |
+| Document                                    | Description                |
+|---------------------------------------------|----------------------------|
+| [Quick Start Guide](quick-start.md)         | Get started in 5 minutes   |
+| [CLI Reference](cli-reference.md)           | Complete command reference |
+| [Configuration Reference](configuration.md) | All configuration options  |
 
 ## Table of Contents
 
@@ -26,12 +26,12 @@ Complete guide for installing, configuring, and using JavaSage.
 
 ### Prerequisites
 
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| Java | 21+ | 21+ |
-| Maven | 3.9+ | 3.9+ |
-| RAM | 4 GB | 16 GB (with AI) |
-| Ollama | - | Latest (for AI) |
+| Requirement | Minimum | Recommended     |
+|-------------|---------|-----------------|
+| Java        | 21+     | 21+             |
+| Maven       | 3.9+    | 3.9+            |
+| RAM         | 4 GB    | 16 GB (with AI) |
+| Ollama      | -       | Latest (for AI) |
 
 ### Install from Source
 
@@ -114,17 +114,17 @@ Performs complete project analysis including parsing, diagrams, and documentatio
 javasage analyze [OPTIONS]
 ```
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `-s, --source` | Source directory (required) | - |
-| `-o, --output` | Output directory | `./javasage-docs` |
-| `--ai-comments` | Enable AI comment generation | `false` |
-| `--model-profile` | Model profile: `lightweight`, `balanced`, `high-quality`, `high-end`, `maximum` | `balanced` |
-| `--model` | Direct model name (overrides profile) | - |
-| `--diagrams` | Diagram types: `all`, `class`, `package`, `none` | `all` |
-| `--formats` | Output formats: `html`, `markdown`, `all` | `all` |
-| `-c, --config` | Configuration file path | `./javasage.yaml` |
-| `-v, --verbose` | Verbose output | `false` |
+| Option            | Description                                                                     | Default           |
+|-------------------|---------------------------------------------------------------------------------|-------------------|
+| `-s, --source`    | Source directory (required)                                                     | -                 |
+| `-o, --output`    | Output directory                                                                | `./javasage-docs` |
+| `--ai-comments`   | Enable AI comment generation                                                    | `false`           |
+| `--model-profile` | Model profile: `lightweight`, `balanced`, `high-quality`, `high-end`, `maximum` | `balanced`        |
+| `--model`         | Direct model name (overrides profile)                                           | -                 |
+| `--diagrams`      | Diagram types: `all`, `class`, `package`, `none`                                | `all`             |
+| `--formats`       | Output formats: `html`, `markdown`, `all`                                       | `all`             |
+| `-c, --config`    | Configuration file path                                                         | `./javasage.yaml` |
+| `-v, --verbose`   | Verbose output                                                                  | `false`           |
 
 **Examples:**
 
@@ -153,12 +153,12 @@ Generates only diagrams without full documentation.
 javasage diagram [OPTIONS]
 ```
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `-s, --source` | Source directory (required) | - |
-| `-o, --output` | Output directory | `./diagrams` |
-| `--type` | Diagram type: `class`, `package`, `all` | `all` |
-| `--format` | Image format: `png`, `svg` | `png` |
+| Option         | Description                             | Default      |
+|----------------|-----------------------------------------|--------------|
+| `-s, --source` | Source directory (required)             | -            |
+| `-o, --output` | Output directory                        | `./diagrams` |
+| `--type`       | Diagram type: `class`, `package`, `all` | `all`        |
+| `--format`     | Image format: `png`, `svg`              | `png`        |
 
 **Examples:**
 
@@ -178,12 +178,12 @@ Generates documentation without diagrams.
 javasage doc [OPTIONS]
 ```
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `-s, --source` | Source directory (required) | - |
-| `-o, --output` | Output directory | `./docs` |
-| `--format` | Output format: `html`, `markdown` | `markdown` |
-| `--ai-comments` | Enable AI comments | `false` |
+| Option          | Description                       | Default    |
+|-----------------|-----------------------------------|------------|
+| `-s, --source`  | Source directory (required)       | -          |
+| `-o, --output`  | Output directory                  | `./docs`   |
+| `--format`      | Output format: `html`, `markdown` | `markdown` |
+| `--ai-comments` | Enable AI comments                | `false`    |
 
 ### `config` - Configuration Utilities
 
@@ -278,37 +278,37 @@ See [configuration.md](configuration.md) for complete reference.
 
 ### Supported AI Tasks
 
-| Task | Description |
-|------|-------------|
-| Method Comments | Generate JavaDoc for methods |
-| Class Summaries | Describe class purpose and responsibilities |
-| Package Overviews | Summarize package contents |
-| Code Explanations | Explain complex code blocks |
+| Task              | Description                                 |
+|-------------------|---------------------------------------------|
+| Method Comments   | Generate JavaDoc for methods                |
+| Class Summaries   | Describe class purpose and responsibilities |
+| Package Overviews | Summarize package contents                  |
+| Code Explanations | Explain complex code blocks                 |
 
 ### Model Profiles
 
 JavaSage provides hardware-optimized profiles for easy model selection:
 
-| Profile | Model | VRAM | RAM | Quality | Best For |
-|---------|-------|------|-----|---------|----------|
-| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Low-end hardware, fast |
-| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Most users |
-| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Better documentation |
-| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | MoE, agentic tasks |
-| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+| Profile        | Model             | VRAM   | RAM   | Quality | Best For                 |
+|----------------|-------------------|--------|-------|---------|--------------------------|
+| `lightweight`  | qwen2.5-coder:3b  | ~3 GB  | 8 GB  | ★★★☆☆   | Low-end hardware, fast   |
+| `balanced`     | qwen2.5-coder:7b  | ~6 GB  | 16 GB | ★★★★☆   | **Default** - Most users |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★   | Better documentation     |
+| `high-end`     | qwen3-coder:30b   | ~18 GB | 32 GB | ★★★★★   | MoE, agentic tasks       |
+| `maximum`      | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+  | Best possible quality    |
 
 ### Supported Models
 
-| Model | Family | VRAM | Context | Strengths |
-|-------|--------|------|---------|-----------|
-| `qwen2.5-coder:3b` | Qwen2.5 | ~3 GB | 32K | Fast, low-resource |
-| `qwen2.5-coder:7b` | Qwen2.5 | ~6 GB | 128K | Balanced, 88.4% HumanEval |
-| `qwen2.5-coder:14b` | Qwen2.5 | ~12 GB | 128K | High-quality |
-| `qwen2.5-coder:32b` | Qwen2.5 | ~24 GB | 128K | Maximum accuracy |
-| `qwen3-coder:30b` | Qwen3 | ~18 GB | 256K | MoE (3.3B active), agentic |
-| `deepseek-coder-v2:16b` | DeepSeek | ~12 GB | 128K | Strong reasoning |
-| `codellama:7b-instruct` | CodeLlama | ~5 GB | 16K | Legacy, stable |
-| `codellama:13b-instruct` | CodeLlama | ~8 GB | 16K | Legacy, mature |
+| Model                    | Family    | VRAM   | Context | Strengths                  |
+|--------------------------|-----------|--------|---------|----------------------------|
+| `qwen2.5-coder:3b`       | Qwen2.5   | ~3 GB  | 32K     | Fast, low-resource         |
+| `qwen2.5-coder:7b`       | Qwen2.5   | ~6 GB  | 128K    | Balanced, 88.4% HumanEval  |
+| `qwen2.5-coder:14b`      | Qwen2.5   | ~12 GB | 128K    | High-quality               |
+| `qwen2.5-coder:32b`      | Qwen2.5   | ~24 GB | 128K    | Maximum accuracy           |
+| `qwen3-coder:30b`        | Qwen3     | ~18 GB | 256K    | MoE (3.3B active), agentic |
+| `deepseek-coder-v2:16b`  | DeepSeek  | ~12 GB | 128K    | Strong reasoning           |
+| `codellama:7b-instruct`  | CodeLlama | ~5 GB  | 16K     | Legacy, stable             |
+| `codellama:13b-instruct` | CodeLlama | ~8 GB  | 16K     | Legacy, mature             |
 
 > **Note**: Qwen2.5-Coder achieves 88.4% on HumanEval benchmark, surpassing GPT-4 (87.1%)
 
@@ -396,6 +396,7 @@ Error: Cannot connect to Ollama at http://localhost:11434
 ```
 
 **Solution:**
+
 1. Check if Ollama is running: `ollama list`
 2. Start Ollama: `ollama serve`
 3. Verify endpoint in config matches Ollama port
@@ -407,6 +408,7 @@ Error: Model 'qwen2.5-coder:7b' not found
 ```
 
 **Solution:**
+
 ```bash
 ollama pull qwen2.5-coder:7b
 ```
@@ -414,6 +416,7 @@ ollama pull qwen2.5-coder:7b
 #### "Out of memory"
 
 **Solution:**
+
 1. Use a lighter model profile: `--model-profile lightweight`
 2. Or specify a smaller model: `--model qwen2.5-coder:3b`
 3. Increase Java heap: `java -Xmx4g -jar javasage-cli.jar ...`
@@ -427,6 +430,7 @@ Error: Failed to parse file: MyClass.java
 ```
 
 **Solution:**
+
 1. Check Java version in config matches source code
 2. Ensure file is valid Java syntax
 3. Check for unsupported language features

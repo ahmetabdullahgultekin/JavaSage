@@ -25,6 +25,15 @@ public final class AnalysisResult {
         this.durationMillis = builder.durationMillis;
     }
 
+    /**
+     * Creates a new builder for AnalysisResult.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public ProjectInfo getProject() {
         return project;
     }
@@ -41,19 +50,10 @@ public final class AnalysisResult {
         return durationMillis;
     }
 
-    /**
-     * Creates a new builder for AnalysisResult.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public String toString() {
         return String.format("AnalysisResult[%s, analyzed at %s, took %dms]",
-            project.getName(), analysisTime, durationMillis);
+                project.getName(), analysisTime, durationMillis);
     }
 
     /**
@@ -65,7 +65,8 @@ public final class AnalysisResult {
         private Instant analysisTime;
         private long durationMillis;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder project(ProjectInfo project) {
             this.project = project;

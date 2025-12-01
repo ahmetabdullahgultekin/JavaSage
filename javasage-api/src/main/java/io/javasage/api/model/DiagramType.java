@@ -36,6 +36,22 @@ public enum DiagramType {
     }
 
     /**
+     * Finds a diagram type by its short name.
+     *
+     * @param shortName the short name to look up
+     * @return the matching diagram type
+     * @throws IllegalArgumentException if no matching type is found
+     */
+    public static DiagramType fromShortName(String shortName) {
+        for (DiagramType type : values()) {
+            if (type.shortName.equalsIgnoreCase(shortName)) {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("Unknown diagram type: " + shortName);
+    }
+
+    /**
      * Returns the human-readable display name for this diagram type.
      *
      * @return the display name
@@ -51,21 +67,5 @@ public enum DiagramType {
      */
     public String getShortName() {
         return shortName;
-    }
-
-    /**
-     * Finds a diagram type by its short name.
-     *
-     * @param shortName the short name to look up
-     * @return the matching diagram type
-     * @throws IllegalArgumentException if no matching type is found
-     */
-    public static DiagramType fromShortName(String shortName) {
-        for (DiagramType type : values()) {
-            if (type.shortName.equalsIgnoreCase(shortName)) {
-                return type;
-            }
-        }
-        throw new IllegalArgumentException("Unknown diagram type: " + shortName);
     }
 }

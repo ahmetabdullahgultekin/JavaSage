@@ -115,13 +115,13 @@ ai:
 
 Hardware-optimized presets for easy selection:
 
-| Profile | Model | VRAM | RAM | Quality | Description |
-|---------|-------|------|-----|---------|-------------|
-| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Fast, low resource usage |
-| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Best balance |
-| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Higher quality output |
-| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | MoE, agentic tasks |
-| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+| Profile        | Model             | VRAM   | RAM   | Quality | Description                |
+|----------------|-------------------|--------|-------|---------|----------------------------|
+| `lightweight`  | qwen2.5-coder:3b  | ~3 GB  | 8 GB  | ★★★☆☆   | Fast, low resource usage   |
+| `balanced`     | qwen2.5-coder:7b  | ~6 GB  | 16 GB | ★★★★☆   | **Default** - Best balance |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★   | Higher quality output      |
+| `high-end`     | qwen3-coder:30b   | ~18 GB | 32 GB | ★★★★★   | MoE, agentic tasks         |
+| `maximum`      | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+  | Best possible quality      |
 
 **Profile Configuration Example:**
 
@@ -145,16 +145,16 @@ ai:
 
 Complete list of tested and supported models:
 
-| Model | Family | Parameters | VRAM | Context | HumanEval |
-|-------|--------|------------|------|---------|-----------|
-| `qwen2.5-coder:3b` | Qwen2.5 | 3B | ~3 GB | 32K | 75% |
-| `qwen2.5-coder:7b` | Qwen2.5 | 7B | ~6 GB | 128K | **88.4%** |
-| `qwen2.5-coder:14b` | Qwen2.5 | 14B | ~12 GB | 128K | 89% |
-| `qwen2.5-coder:32b` | Qwen2.5 | 32B | ~24 GB | 128K | 92% |
-| `qwen3-coder:30b` | Qwen3 | 30B (3.3B active) | ~18 GB | 256K | - |
-| `deepseek-coder-v2:16b` | DeepSeek | 16B | ~12 GB | 128K | - |
-| `codellama:7b-instruct` | CodeLlama | 7B | ~5 GB | 16K | 45% |
-| `codellama:13b-instruct` | CodeLlama | 13B | ~8 GB | 16K | 50% |
+| Model                    | Family    | Parameters        | VRAM   | Context | HumanEval |
+|--------------------------|-----------|-------------------|--------|---------|-----------|
+| `qwen2.5-coder:3b`       | Qwen2.5   | 3B                | ~3 GB  | 32K     | 75%       |
+| `qwen2.5-coder:7b`       | Qwen2.5   | 7B                | ~6 GB  | 128K    | **88.4%** |
+| `qwen2.5-coder:14b`      | Qwen2.5   | 14B               | ~12 GB | 128K    | 89%       |
+| `qwen2.5-coder:32b`      | Qwen2.5   | 32B               | ~24 GB | 128K    | 92%       |
+| `qwen3-coder:30b`        | Qwen3     | 30B (3.3B active) | ~18 GB | 256K    | -         |
+| `deepseek-coder-v2:16b`  | DeepSeek  | 16B               | ~12 GB | 128K    | -         |
+| `codellama:7b-instruct`  | CodeLlama | 7B                | ~5 GB  | 16K     | 45%       |
+| `codellama:13b-instruct` | CodeLlama | 13B               | ~8 GB  | 16K     | 50%       |
 
 ### Ollama Connection Settings
 
@@ -483,12 +483,12 @@ All configuration can be overridden via environment variables.
 
 ### Examples
 
-| Environment Variable | Config Equivalent |
-|---------------------|-------------------|
-| `JAVASAGE_AI_ENABLED` | `ai.enabled` |
-| `JAVASAGE_AI_OLLAMA_ENDPOINT` | `ai.ollama.endpoint` |
-| `JAVASAGE_AI_OLLAMA_MODEL` | `ai.ollama.model` |
-| `JAVASAGE_LOGGING_LEVEL` | `logging.level` |
+| Environment Variable                      | Config Equivalent                |
+|-------------------------------------------|----------------------------------|
+| `JAVASAGE_AI_ENABLED`                     | `ai.enabled`                     |
+| `JAVASAGE_AI_OLLAMA_ENDPOINT`             | `ai.ollama.endpoint`             |
+| `JAVASAGE_AI_OLLAMA_MODEL`                | `ai.ollama.model`                |
+| `JAVASAGE_LOGGING_LEVEL`                  | `logging.level`                  |
 | `JAVASAGE_DOCUMENTATION_OUTPUT_DIRECTORY` | `documentation.output-directory` |
 
 ### Usage

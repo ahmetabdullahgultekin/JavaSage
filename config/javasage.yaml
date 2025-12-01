@@ -179,7 +179,7 @@ ai:
         vram-gb: 3
         context-window: 32768
         benchmark-humaneval: 0.75
-        strengths: ["fast", "low-resource", "good-quality"]
+        strengths: [ "fast", "low-resource", "good-quality" ]
 
       - name: "qwen2.5-coder:7b"
         family: "qwen2.5-coder"
@@ -187,7 +187,7 @@ ai:
         vram-gb: 6
         context-window: 131072
         benchmark-humaneval: 0.884
-        strengths: ["balanced", "high-quality", "efficient"]
+        strengths: [ "balanced", "high-quality", "efficient" ]
 
       - name: "qwen2.5-coder:14b"
         family: "qwen2.5-coder"
@@ -195,7 +195,7 @@ ai:
         vram-gb: 12
         context-window: 131072
         benchmark-humaneval: 0.89
-        strengths: ["high-quality", "detailed-analysis"]
+        strengths: [ "high-quality", "detailed-analysis" ]
 
       - name: "qwen2.5-coder:32b"
         family: "qwen2.5-coder"
@@ -203,7 +203,7 @@ ai:
         vram-gb: 24
         context-window: 131072
         benchmark-humaneval: 0.92
-        strengths: ["maximum-quality", "best-accuracy"]
+        strengths: [ "maximum-quality", "best-accuracy" ]
 
       # Qwen3-Coder Series (Latest - MoE Architecture)
       - name: "qwen3-coder:30b"
@@ -212,7 +212,7 @@ ai:
         architecture: "MoE"
         vram-gb: 18
         context-window: 262144
-        strengths: ["agentic", "long-context", "efficient-moe"]
+        strengths: [ "agentic", "long-context", "efficient-moe" ]
 
       # DeepSeek-Coder Series (Strong reasoning)
       - name: "deepseek-coder-v2:16b"
@@ -220,7 +220,7 @@ ai:
         parameters: "16B"
         vram-gb: 12
         context-window: 131072
-        strengths: ["reasoning", "code-analysis"]
+        strengths: [ "reasoning", "code-analysis" ]
 
       # CodeLlama Series (Legacy - Mature ecosystem)
       - name: "codellama:7b-instruct"
@@ -229,7 +229,7 @@ ai:
         vram-gb: 5
         context-window: 16384
         benchmark-humaneval: 0.45
-        strengths: ["mature", "stable", "compatible"]
+        strengths: [ "mature", "stable", "compatible" ]
 
       - name: "codellama:13b-instruct"
         family: "codellama"
@@ -237,7 +237,7 @@ ai:
         vram-gb: 8
         context-window: 16384
         benchmark-humaneval: 0.50
-        strengths: ["mature", "stable", "compatible"]
+        strengths: [ "mature", "stable", "compatible" ]
 
   # ---------------------------------------------------------------------------
   # OLLAMA CONNECTION SETTINGS

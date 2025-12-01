@@ -19,7 +19,7 @@ public interface CodeAnalyzer {
      *
      * @param sourcePath the path to analyze (file or directory)
      * @return the analysis result containing project structure
-     * @throws io.javasage.api.exception.ParseException if parsing fails
+     * @throws io.javasage.api.exception.ParseException    if parsing fails
      * @throws io.javasage.api.exception.AnalysisException if analysis fails
      */
     AnalysisResult analyze(Path sourcePath);

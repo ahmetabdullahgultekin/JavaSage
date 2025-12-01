@@ -1,6 +1,7 @@
 # Contributing to JavaSage
 
-Thank you for your interest in contributing to JavaSage! This document provides guidelines and information for contributors.
+Thank you for your interest in contributing to JavaSage! This document provides guidelines and information for
+contributors.
 
 ## Table of Contents
 
@@ -309,11 +310,11 @@ void analyzeProject_withValidSource_returnsAnalysisResult() {
 
 ### Documentation Locations
 
-| Type | Location |
-|------|----------|
-| User Guide | `docs/user-guide/` |
-| Architecture | `docs/architecture/` |
-| API Reference | `docs/api/` |
+| Type            | Location                |
+|-----------------|-------------------------|
+| User Guide      | `docs/user-guide/`      |
+| Architecture    | `docs/architecture/`    |
+| API Reference   | `docs/api/`             |
 | Developer Guide | `docs/developer-guide/` |
 
 ### JavaDoc Requirements

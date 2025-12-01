@@ -26,7 +26,7 @@ public interface CommentGenerator {
     /**
      * Generates a JavaDoc comment for a method with class context.
      *
-     * @param method the method to document
+     * @param method          the method to document
      * @param containingClass the class containing this method
      * @return generated JavaDoc comment
      * @throws io.javasage.api.exception.AIServiceException if the AI service is unavailable

@@ -33,6 +33,15 @@ public final class CodeMetrics {
         this.commentRatio = builder.commentRatio;
     }
 
+    /**
+     * Creates a new builder for CodeMetrics.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public int getTotalClasses() {
         return totalClasses;
     }
@@ -86,19 +95,10 @@ public final class CodeMetrics {
         return totalClasses + totalInterfaces + totalEnums + totalRecords;
     }
 
-    /**
-     * Creates a new builder for CodeMetrics.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public String toString() {
         return String.format("CodeMetrics[%d types, %d methods, %d LOC]",
-            getTotalTypes(), totalMethods, totalLinesOfCode);
+                getTotalTypes(), totalMethods, totalLinesOfCode);
     }
 
     /**
@@ -117,7 +117,8 @@ public final class CodeMetrics {
         private double averageFieldsPerClass;
         private double commentRatio;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder totalClasses(int totalClasses) {
             this.totalClasses = totalClasses;

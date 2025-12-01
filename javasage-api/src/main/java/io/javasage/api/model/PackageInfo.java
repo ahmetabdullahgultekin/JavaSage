@@ -27,6 +27,15 @@ public final class PackageInfo {
         this.generatedSummary = builder.generatedSummary;
     }
 
+    /**
+     * Creates a new builder for PackageInfo.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getName() {
         return name;
     }
@@ -80,15 +89,6 @@ public final class PackageInfo {
         return count;
     }
 
-    /**
-     * Creates a new builder for PackageInfo.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -117,7 +117,8 @@ public final class PackageInfo {
         private String javadoc;
         private String generatedSummary;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder name(String name) {
             this.name = name;

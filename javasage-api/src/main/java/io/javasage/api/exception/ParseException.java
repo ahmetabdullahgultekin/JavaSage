@@ -31,9 +31,9 @@ public class ParseException extends JavaSageException {
     /**
      * Constructs a new parse exception with file location information.
      *
-     * @param message the detail message
-     * @param filePath the path to the file that could not be parsed
-     * @param lineNumber the line number where the error occurred (-1 if unknown)
+     * @param message      the detail message
+     * @param filePath     the path to the file that could not be parsed
+     * @param lineNumber   the line number where the error occurred (-1 if unknown)
      * @param columnNumber the column number where the error occurred (-1 if unknown)
      */
     public ParseException(String message, Path filePath, int lineNumber, int columnNumber) {
@@ -47,7 +47,7 @@ public class ParseException extends JavaSageException {
      * Constructs a new parse exception with the specified message and cause.
      *
      * @param message the detail message
-     * @param cause the cause of this exception
+     * @param cause   the cause of this exception
      */
     public ParseException(String message, Throwable cause) {
         super(message, cause);
@@ -59,17 +59,33 @@ public class ParseException extends JavaSageException {
     /**
      * Constructs a new parse exception with file location and cause.
      *
-     * @param message the detail message
-     * @param filePath the path to the file that could not be parsed
-     * @param lineNumber the line number where the error occurred
+     * @param message      the detail message
+     * @param filePath     the path to the file that could not be parsed
+     * @param lineNumber   the line number where the error occurred
      * @param columnNumber the column number where the error occurred
-     * @param cause the cause of this exception
+     * @param cause        the cause of this exception
      */
     public ParseException(String message, Path filePath, int lineNumber, int columnNumber, Throwable cause) {
         super(formatMessage(message, filePath, lineNumber, columnNumber), cause);
         this.filePath = filePath;
         this.lineNumber = lineNumber;
         this.columnNumber = columnNumber;
+    }
+
+    private static String formatMessage(String message, Path filePath, int lineNumber, int columnNumber) {
+        StringBuilder sb = new StringBuilder();
+        if (filePath != null) {
+            sb.append(filePath);
+            if (lineNumber >= 0) {
+                sb.append(":").append(lineNumber);
+                if (columnNumber >= 0) {
+                    sb.append(":").append(columnNumber);
+                }
+            }
+            sb.append(" - ");
+        }
+        sb.append(message);
+        return sb.toString();
     }
 
     /**
@@ -97,21 +113,5 @@ public class ParseException extends JavaSageException {
      */
     public int getColumnNumber() {
         return columnNumber;
-    }
-
-    private static String formatMessage(String message, Path filePath, int lineNumber, int columnNumber) {
-        StringBuilder sb = new StringBuilder();
-        if (filePath != null) {
-            sb.append(filePath);
-            if (lineNumber >= 0) {
-                sb.append(":").append(lineNumber);
-                if (columnNumber >= 0) {
-                    sb.append(":").append(columnNumber);
-                }
-            }
-            sb.append(" - ");
-        }
-        sb.append(message);
-        return sb.toString();
     }
 }

@@ -19,7 +19,7 @@ public interface DiagramGenerator {
     /**
      * Generates diagrams from the analysis result.
      *
-     * @param result the analysis result to generate diagrams from
+     * @param result     the analysis result to generate diagrams from
      * @param outputPath the directory to write diagrams to
      * @throws io.javasage.api.exception.GenerationException if generation fails
      */
@@ -28,9 +28,9 @@ public interface DiagramGenerator {
     /**
      * Generates a specific type of diagram.
      *
-     * @param result the analysis result
+     * @param result      the analysis result
      * @param diagramType the type of diagram to generate
-     * @param outputPath the directory to write to
+     * @param outputPath  the directory to write to
      * @throws io.javasage.api.exception.GenerationException if generation fails
      */
     void generate(AnalysisResult result, DiagramType diagramType, Path outputPath);

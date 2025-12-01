@@ -29,6 +29,15 @@ public final class FieldInfo {
         this.javadoc = builder.javadoc;
     }
 
+    /**
+     * Creates a new builder for FieldInfo.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getName() {
         return name;
     }
@@ -73,23 +82,14 @@ public final class FieldInfo {
         return modifiers.contains(Modifier.FINAL);
     }
 
-    /**
-     * Creates a new builder for FieldInfo.
-     *
-     * @return a new builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         FieldInfo fieldInfo = (FieldInfo) o;
         return Objects.equals(name, fieldInfo.name) &&
-               Objects.equals(type, fieldInfo.type) &&
-               Objects.equals(modifiers, fieldInfo.modifiers);
+                Objects.equals(type, fieldInfo.type) &&
+                Objects.equals(modifiers, fieldInfo.modifiers);
     }
 
     @Override
@@ -113,7 +113,8 @@ public final class FieldInfo {
         private String initializer;
         private String javadoc;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder name(String name) {
             this.name = name;

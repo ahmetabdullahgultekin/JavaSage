@@ -17,7 +17,7 @@ public interface DocumentationGenerator {
     /**
      * Generates documentation from the analysis result.
      *
-     * @param result the analysis result to document
+     * @param result     the analysis result to document
      * @param outputPath the directory to write documentation to
      * @throws io.javasage.api.exception.GenerationException if generation fails
      */
