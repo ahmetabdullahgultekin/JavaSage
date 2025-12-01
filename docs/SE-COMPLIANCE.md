@@ -48,7 +48,12 @@ DiagramGenerator generator = new PlantUmlGenerator();
 DiagramGenerator generator = new MermaidGenerator();
 
 // Same interface, same behavior contract
-generator.generate(result, outputPath);
+List<Path> files = generator.generateAll(result, outputPath);
+
+// Predictable behavior - all implementations:
+// - Return non-null List<Path> of generated files
+// - Throw IllegalArgumentException for null inputs
+// - Throw GenerationException for generation failures
 ```
 
 ### I - Interface Segregation Principle ✅
@@ -57,10 +62,12 @@ Small, focused interfaces instead of large monolithic ones:
 
 | Interface                | Methods | Purpose                   |
 |--------------------------|---------|---------------------------|
-| `CodeAnalyzer`           | 2       | Analyze code only         |
-| `DiagramGenerator`       | 4       | Generate diagrams only    |
-| `DocumentationGenerator` | 3       | Generate docs only        |
-| `CommentGenerator`       | 5       | Generate AI comments only |
+| `CodeAnalyzer`           | 3       | Analyze code only         |
+| `DiagramGenerator`       | 7       | Generate diagrams only    |
+| `DocumentationGenerator` | 6       | Generate docs only        |
+| `CommentGenerator`       | 6       | Generate AI comments only |
+| `Plugin`                 | 8       | Plugin lifecycle only     |
+| `PluginContext`          | 8       | Plugin runtime context    |
 
 No client is forced to depend on methods it doesn't use.
 
@@ -120,8 +127,11 @@ No client is forced to depend on methods it doesn't use.
 
 | Pattern     | Usage                                                        |
 |-------------|--------------------------------------------------------------|
-| **Builder** | `ClassInfo.builder()`, `MethodInfo.builder()`, etc.          |
+| **Builder** | All model classes: `ClassInfo.builder()`, `MethodInfo.builder()`, `ParameterInfo.builder()`, etc. |
+|             | All config DTOs: `JavaSageConfig.builder()`, `AIConfig.builder()`, etc. |
+|             | All builders support `toBuilder()` for creating modified copies of immutable objects |
 | **Factory** | `LLMProviderFactory.createProvider()`, `ModelProfileFactory` |
+|             | Static factory methods: `ParameterInfo.of(name, type)`, `DiagramType.fromShortName()` |
 
 ### Structural Patterns
 
@@ -139,6 +149,33 @@ No client is forced to depend on methods it doesn't use.
 | **Template Method**         | Base documentation generation with customizable steps                       |
 | **Iterator**                | Traversing package/class hierarchies                                        |
 | **Chain of Responsibility** | Model fallback chain for graceful degradation                               |
+
+### Value Object Patterns
+
+All model classes follow immutable value object patterns:
+
+| Practice                | Implementation                                                    |
+|-------------------------|-------------------------------------------------------------------|
+| **Immutability**        | All fields `private final`, no setters                            |
+| **Defensive Copying**   | `List.copyOf()`, `Set.copyOf()` for collection fields             |
+| **Builder Pattern**     | Fluent builders with validation in setters                        |
+| **toBuilder()**         | Create modified copies of immutable instances                     |
+| **equals/hashCode**     | Identity-based equality with consistent contracts                 |
+| **Cached Computations** | Frequently accessed computed values cached at construction time   |
+
+```java
+// Example: Creating and modifying immutable objects
+ClassInfo original = ClassInfo.builder()
+    .name("MyClass")
+    .qualifiedName("com.example.MyClass")
+    .classType(ClassType.CLASS)
+    .build();
+
+// Create modified copy
+ClassInfo modified = original.toBuilder()
+    .javadoc("Updated documentation")
+    .build();
+```
 
 ---
 
@@ -198,16 +235,36 @@ boolean isPublicMethod = method.getModifiers().contains(Modifier.PUBLIC);
 
 ### Error Handling ✅
 
+All service interfaces follow consistent error handling contracts:
+
+| Exception Type             | When Thrown                               |
+|----------------------------|-------------------------------------------|
+| `IllegalArgumentException` | Null or invalid parameters (fail-fast)    |
+| `ParseException`           | Syntax errors in source code              |
+| `AnalysisException`        | Analysis failures (semantic issues)       |
+| `AIServiceException`       | AI service failures (with `isRetriable()`) |
+| `GenerationException`      | Output generation failures                |
+| `PluginException`          | Plugin initialization/operation failures  |
+
 ```java
-// Specific exceptions
+// Specific exceptions with context
 throw new ParseException("Invalid syntax", filePath, lineNumber);
 throw new ConfigurationException("Missing required field", "ai.model");
 throw new AIServiceException("Connection timeout", true);  // retriable
 
-// Context provided
+// Context provided for debugging
 catch (IOException e) {
     throw new GenerationException(
         "Failed to write diagram to: " + outputPath, e);
+}
+
+// Builder validation (fail-fast)
+public Builder name(String name) {
+    if (name == null || name.isBlank()) {
+        throw new IllegalArgumentException("name must not be null or blank");
+    }
+    this.name = name;
+    return this;
 }
 ```
 
@@ -308,6 +365,46 @@ javasage-core/src/test/java/
 | Atomic commits        | One logical change per commit          |
 | Feature branches      | Development on branches, merge to main |
 | No secrets committed  | `.gitignore` excludes sensitive files  |
+
+---
+
+## API Module Structure
+
+The `javasage-api` module provides a complete, well-organized public API:
+
+```
+io.javasage.api/
+├── model/           # Immutable data models
+│   ├── ClassInfo, MethodInfo, FieldInfo, ParameterInfo
+│   ├── PackageInfo, ProjectInfo
+│   ├── AnalysisResult, CodeMetrics
+│   ├── ClassType, Modifier, DiagramType
+│
+├── service/         # Service interfaces
+│   ├── CodeAnalyzer          # Source code analysis
+│   ├── CommentGenerator      # AI-powered comments
+│   ├── DiagramGenerator      # UML diagram generation
+│   └── DocumentationGenerator # Documentation output
+│
+├── config/          # Configuration DTOs
+│   ├── JavaSageConfig        # Main configuration
+│   ├── AnalysisConfig        # Analysis settings
+│   ├── AIConfig              # AI service settings
+│   └── OutputConfig          # Output settings
+│
+├── spi/             # Plugin Service Provider Interface
+│   ├── Plugin                # Plugin lifecycle
+│   ├── PluginContext         # Runtime context
+│   └── PluginException       # Plugin errors
+│
+└── exception/       # Exception hierarchy
+    ├── JavaSageException     # Base exception
+    ├── ParseException        # Parsing errors
+    ├── AnalysisException     # Analysis errors
+    ├── AIServiceException    # AI service errors
+    ├── GenerationException   # Generation errors
+    └── ConfigurationException # Config errors
+```
 
 ---
 
