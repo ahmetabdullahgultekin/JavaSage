@@ -3,6 +3,8 @@ package io.javasage.cli.command;
 import io.javasage.api.model.AnalysisResult;
 import io.javasage.core.parser.JavaSourceParser;
 import io.javasage.doc.generator.MarkdownDocGenerator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
@@ -21,6 +23,8 @@ import java.util.concurrent.Callable;
         mixinStandardHelpOptions = true
 )
 public class DocCommand implements Callable<Integer> {
+
+    private static final Logger log = LoggerFactory.getLogger(DocCommand.class);
 
     @Parameters(index = "0", description = "Path to source code directory or file")
     private Path sourcePath;
@@ -81,9 +85,7 @@ public class DocCommand implements Callable<Integer> {
 
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
-            if (verbose) {
-                e.printStackTrace();
-            }
+            log.error("Documentation generation failed", e);
             return 1;
         }
     }

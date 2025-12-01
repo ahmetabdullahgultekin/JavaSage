@@ -1,6 +1,7 @@
 package io.javasage.ai.provider;
 
 import io.javasage.ai.client.OllamaClient;
+import io.javasage.api.exception.AIServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -89,7 +90,7 @@ public class OllamaProvider implements LLMProvider {
             return client.generate(currentModel, prompt, mergedOptions);
         } catch (Exception e) {
             log.error("Generation failed: {}", e.getMessage(), e);
-            throw new RuntimeException("Failed to generate completion", e);
+            throw new AIServiceException("Failed to generate completion", e);
         }
     }
 
@@ -116,7 +117,7 @@ public class OllamaProvider implements LLMProvider {
             return result.toString();
         } catch (Exception e) {
             log.error("Streaming generation failed: {}", e.getMessage(), e);
-            throw new RuntimeException("Failed to generate streaming completion", e);
+            throw new AIServiceException("Failed to generate streaming completion", e);
         }
     }
 

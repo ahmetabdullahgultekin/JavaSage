@@ -1,5 +1,6 @@
 package io.javasage.doc.generator;
 
+import io.javasage.api.exception.GenerationException;
 import io.javasage.api.model.AnalysisResult;
 import io.javasage.api.service.DocumentationGenerator;
 import io.javasage.doc.template.SimpleTemplateEngine;
@@ -97,7 +98,7 @@ public class HtmlDocGenerator implements DocumentationGenerator {
 
         } catch (IOException e) {
             log.error("Failed to generate HTML documentation", e);
-            throw new RuntimeException("Documentation generation failed", e);
+            throw new GenerationException("Documentation generation failed", e);
         }
     }
 

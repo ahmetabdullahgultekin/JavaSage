@@ -255,7 +255,7 @@ public class MermaidGenerator implements DiagramGenerator {
             String name = sanitizeName(cls.getName());
 
             for (MethodInfo method : cls.getMethods()) {
-                if (method.getVisibility().equals("public") && !method.isStatic()) {
+                if ("public".equals(method.getVisibility()) && !method.isStatic()) {
                     sb.append("    Client->>").append(name).append(": ").append(method.getName()).append("()\n");
                     if (method.getReturnType() != null && !method.getReturnType().equals("void")) {
                         sb.append("    ").append(name).append("-->>Client: ").append(simplifyType(method.getReturnType())).append("\n");

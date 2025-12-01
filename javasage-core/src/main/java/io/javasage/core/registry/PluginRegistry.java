@@ -1,5 +1,6 @@
 package io.javasage.core.registry;
 
+import io.javasage.api.exception.JavaSageException;
 import io.javasage.api.plugin.JavaSagePlugin;
 import io.javasage.api.plugin.PluginContext;
 import io.javasage.api.plugin.PluginMetadata;
@@ -69,7 +70,7 @@ public class PluginRegistry implements PluginContext {
             log.info("Plugin {} initialized successfully", pluginId);
         } catch (Exception e) {
             log.error("Failed to initialize plugin {}: {}", pluginId, e.getMessage());
-            throw new RuntimeException("Plugin initialization failed: " + pluginId, e);
+            throw new JavaSageException("Plugin initialization failed: " + pluginId, e);
         }
     }
 

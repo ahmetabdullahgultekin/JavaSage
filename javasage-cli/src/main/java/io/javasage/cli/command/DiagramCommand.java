@@ -4,6 +4,8 @@ import io.javasage.api.model.AnalysisResult;
 import io.javasage.api.model.DiagramType;
 import io.javasage.core.parser.JavaSourceParser;
 import io.javasage.diagram.plantuml.PlantUmlGenerator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
@@ -22,6 +24,8 @@ import java.util.concurrent.Callable;
         mixinStandardHelpOptions = true
 )
 public class DiagramCommand implements Callable<Integer> {
+
+    private static final Logger log = LoggerFactory.getLogger(DiagramCommand.class);
 
     @Parameters(index = "0", description = "Path to source code directory or file")
     private Path sourcePath;
@@ -86,9 +90,7 @@ public class DiagramCommand implements Callable<Integer> {
 
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
-            if (verbose) {
-                e.printStackTrace();
-            }
+            log.error("Diagram generation failed", e);
             return 1;
         }
     }

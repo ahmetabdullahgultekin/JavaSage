@@ -170,7 +170,7 @@ public class SequenceDiagramBuilder implements DiagramBuilder {
             // Show public method calls
             int methodCount = 0;
             for (MethodInfo method : cls.getMethods()) {
-                if (!method.getVisibility().equals("public") || method.isStatic()) {
+                if (!"public".equals(method.getVisibility()) || method.isStatic()) {
                     continue;
                 }
                 if (methodCount >= 3) break; // Limit methods for readability

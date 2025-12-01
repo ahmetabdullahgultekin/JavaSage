@@ -1,5 +1,7 @@
 package io.javasage.cli.output;
 
+import io.javasage.api.exception.JavaSageException;
+
 import java.io.PrintStream;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -163,7 +165,7 @@ public class ProgressReporter {
                 return result;
             } catch (Exception e) {
                 out.println(message + " failed: " + e.getMessage());
-                throw new RuntimeException(e);
+                throw new JavaSageException("Task failed: " + message, e);
             }
         }
 
@@ -191,7 +193,7 @@ public class ProgressReporter {
             spinnerThread.interrupt();
             try { spinnerThread.join(); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
             out.print("\r✗ " + message + " ".repeat(20) + "\n");
-            throw new RuntimeException(e);
+            throw new JavaSageException("Task failed: " + message, e);
         }
     }
 

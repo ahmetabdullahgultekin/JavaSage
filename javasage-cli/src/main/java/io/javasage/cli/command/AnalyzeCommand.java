@@ -2,6 +2,7 @@ package io.javasage.cli.command;
 
 import io.javasage.ai.client.OllamaClient;
 import io.javasage.ai.service.AICommentService;
+import io.javasage.api.exception.AIServiceException;
 import io.javasage.api.model.AnalysisResult;
 import io.javasage.api.model.ClassInfo;
 import io.javasage.api.model.MethodInfo;
@@ -11,6 +12,8 @@ import io.javasage.core.config.JavaSageConfiguration;
 import io.javasage.core.parser.JavaSourceParser;
 import io.javasage.diagram.plantuml.PlantUmlGenerator;
 import io.javasage.doc.generator.MarkdownDocGenerator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
@@ -30,6 +33,8 @@ import java.util.concurrent.Callable;
         mixinStandardHelpOptions = true
 )
 public class AnalyzeCommand implements Callable<Integer> {
+
+    private static final Logger log = LoggerFactory.getLogger(AnalyzeCommand.class);
 
     @Parameters(index = "0", description = "Path to source code directory or file")
     private Path sourcePath;
@@ -95,9 +100,7 @@ public class AnalyzeCommand implements Callable<Integer> {
                     generateAIComments(result, config);
                 } catch (Exception e) {
                     System.out.println("  Warning: AI comments skipped - " + e.getMessage());
-                    if (verbose) {
-                        e.printStackTrace();
-                    }
+                    log.debug("AI comment generation failed", e);
                 }
             } else {
                 System.out.println("\n[2/4] AI comments disabled, skipping...");
@@ -139,9 +142,7 @@ public class AnalyzeCommand implements Callable<Integer> {
 
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
-            if (verbose) {
-                e.printStackTrace();
-            }
+            log.error("Analysis failed", e);
             return 1;
         }
     }
@@ -156,7 +157,7 @@ public class AnalyzeCommand implements Callable<Integer> {
         OllamaClient client = new OllamaClient(endpoint);
 
         if (!client.isAvailable()) {
-            throw new RuntimeException("Ollama is not available at " + endpoint);
+            throw new AIServiceException("Ollama is not available at " + endpoint);
         }
 
         if (!client.isModelAvailable(modelName)) {

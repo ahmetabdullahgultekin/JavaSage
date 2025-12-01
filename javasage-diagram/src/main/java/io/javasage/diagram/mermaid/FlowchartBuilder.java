@@ -129,7 +129,7 @@ public class FlowchartBuilder implements DiagramBuilder {
             // Add method sub-nodes if enabled
             if (showMethods) {
                 for (MethodInfo method : cls.getMethods()) {
-                    if (method.getVisibility().equals("public")) {
+                    if ("public".equals(method.getVisibility())) {
                         String methodId = "M" + idCounter++;
                         String methodLabel = method.getName() + "()";
                         sb.append("    ").append(methodId).append("([").append(methodLabel).append("])\n");
