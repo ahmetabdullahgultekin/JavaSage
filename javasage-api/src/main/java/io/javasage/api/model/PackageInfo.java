@@ -1,5 +1,6 @@
 package io.javasage.api.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -7,7 +8,10 @@ import java.util.Objects;
  * Information about a Java package.
  *
  * <p>This is an immutable value object representing a package
- * and its contained classes.
+ * and its contained classes. Use {@link #builder()} to create
+ * new instances or {@link #toBuilder()} to create modified copies.
+ *
+ * <p>Equality is based on the package name only.
  *
  * @since 1.0.0
  */
@@ -36,22 +40,62 @@ public final class PackageInfo {
         return new Builder();
     }
 
+    /**
+     * Creates a builder pre-populated with this instance's values.
+     * Useful for creating modified copies of immutable instances.
+     *
+     * @return a new builder with current values
+     */
+    public Builder toBuilder() {
+        return new Builder()
+                .name(this.name)
+                .classes(this.classes.isEmpty() ? null : new ArrayList<>(this.classes))
+                .subPackages(this.subPackages.isEmpty() ? null : new ArrayList<>(this.subPackages))
+                .javadoc(this.javadoc)
+                .generatedSummary(this.generatedSummary);
+    }
+
+    /**
+     * Returns the fully qualified package name.
+     *
+     * @return the package name, never null
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the classes directly contained in this package.
+     *
+     * @return immutable list of classes, never null
+     */
     public List<ClassInfo> getClasses() {
         return classes;
     }
 
+    /**
+     * Returns the sub-packages of this package.
+     *
+     * @return immutable list of sub-packages, never null
+     */
     public List<PackageInfo> getSubPackages() {
         return subPackages;
     }
 
+    /**
+     * Returns the package-info.java JavaDoc.
+     *
+     * @return the JavaDoc, or null if not present
+     */
     public String getJavadoc() {
         return javadoc;
     }
 
+    /**
+     * Returns the AI-generated package summary.
+     *
+     * @return the generated summary, or null if not generated
+     */
     public String getGeneratedSummary() {
         return generatedSummary;
     }
@@ -89,6 +133,9 @@ public final class PackageInfo {
         return count;
     }
 
+    /**
+     * Equality based on package name only.
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -109,6 +156,8 @@ public final class PackageInfo {
 
     /**
      * Builder for creating PackageInfo instances.
+     *
+     * <p>Required field: {@code name}.
      */
     public static final class Builder {
         private String name;
@@ -120,31 +169,71 @@ public final class PackageInfo {
         private Builder() {
         }
 
+        /**
+         * Sets the package name (required).
+         *
+         * @param name the package name
+         * @return this builder
+         * @throws IllegalArgumentException if name is null or blank
+         */
         public Builder name(String name) {
+            if (name == null || name.isBlank()) {
+                throw new IllegalArgumentException("name must not be null or blank");
+            }
             this.name = name;
             return this;
         }
 
+        /**
+         * Sets the classes in this package.
+         *
+         * @param classes the classes, may be null for empty list
+         * @return this builder
+         */
         public Builder classes(List<ClassInfo> classes) {
             this.classes = classes;
             return this;
         }
 
+        /**
+         * Sets the sub-packages.
+         *
+         * @param subPackages the sub-packages, may be null for empty list
+         * @return this builder
+         */
         public Builder subPackages(List<PackageInfo> subPackages) {
             this.subPackages = subPackages;
             return this;
         }
 
+        /**
+         * Sets the JavaDoc from package-info.java.
+         *
+         * @param javadoc the JavaDoc
+         * @return this builder
+         */
         public Builder javadoc(String javadoc) {
             this.javadoc = javadoc;
             return this;
         }
 
+        /**
+         * Sets the AI-generated summary.
+         *
+         * @param generatedSummary the generated summary
+         * @return this builder
+         */
         public Builder generatedSummary(String generatedSummary) {
             this.generatedSummary = generatedSummary;
             return this;
         }
 
+        /**
+         * Builds the PackageInfo instance.
+         *
+         * @return the built PackageInfo
+         * @throws NullPointerException if required fields are not set
+         */
         public PackageInfo build() {
             return new PackageInfo(this);
         }

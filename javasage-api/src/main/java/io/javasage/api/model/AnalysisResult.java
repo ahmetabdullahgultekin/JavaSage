@@ -8,6 +8,10 @@ import java.util.Objects;
  *
  * <p>This is the main output of the analysis pipeline, containing
  * the parsed project structure and any computed metrics.
+ * Use {@link #builder()} to create new instances or {@link #toBuilder()}
+ * to create modified copies.
+ *
+ * <p>Equality is based on project, analysis time, and duration.
  *
  * @since 1.0.0
  */
@@ -34,20 +38,72 @@ public final class AnalysisResult {
         return new Builder();
     }
 
+    /**
+     * Creates a builder pre-populated with this instance's values.
+     * Useful for creating modified copies of immutable instances.
+     *
+     * @return a new builder with current values
+     */
+    public Builder toBuilder() {
+        return new Builder()
+                .project(this.project)
+                .metrics(this.metrics)
+                .analysisTime(this.analysisTime)
+                .durationMillis(this.durationMillis);
+    }
+
+    /**
+     * Returns the analyzed project information.
+     *
+     * @return the project info, never null
+     */
     public ProjectInfo getProject() {
         return project;
     }
 
+    /**
+     * Returns the computed code metrics.
+     *
+     * @return the metrics, or null if not computed
+     */
     public CodeMetrics getMetrics() {
         return metrics;
     }
 
+    /**
+     * Returns when the analysis was performed.
+     *
+     * @return the analysis timestamp, never null
+     */
     public Instant getAnalysisTime() {
         return analysisTime;
     }
 
+    /**
+     * Returns how long the analysis took.
+     *
+     * @return duration in milliseconds
+     */
     public long getDurationMillis() {
         return durationMillis;
+    }
+
+    /**
+     * Equality based on project, analysis time, and duration.
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        AnalysisResult that = (AnalysisResult) o;
+        return durationMillis == that.durationMillis &&
+                Objects.equals(project, that.project) &&
+                Objects.equals(analysisTime, that.analysisTime);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(project, analysisTime, durationMillis);
     }
 
     @Override
@@ -58,6 +114,8 @@ public final class AnalysisResult {
 
     /**
      * Builder for creating AnalysisResult instances.
+     *
+     * <p>Required field: {@code project}.
      */
     public static final class Builder {
         private ProjectInfo project;
@@ -68,26 +126,64 @@ public final class AnalysisResult {
         private Builder() {
         }
 
+        /**
+         * Sets the project information (required).
+         *
+         * @param project the project info
+         * @return this builder
+         * @throws IllegalArgumentException if project is null
+         */
         public Builder project(ProjectInfo project) {
+            if (project == null) {
+                throw new IllegalArgumentException("project must not be null");
+            }
             this.project = project;
             return this;
         }
 
+        /**
+         * Sets the code metrics.
+         *
+         * @param metrics the metrics
+         * @return this builder
+         */
         public Builder metrics(CodeMetrics metrics) {
             this.metrics = metrics;
             return this;
         }
 
+        /**
+         * Sets the analysis timestamp.
+         *
+         * @param analysisTime the timestamp, defaults to now if not set
+         * @return this builder
+         */
         public Builder analysisTime(Instant analysisTime) {
             this.analysisTime = analysisTime;
             return this;
         }
 
+        /**
+         * Sets the analysis duration.
+         *
+         * @param durationMillis duration in milliseconds
+         * @return this builder
+         * @throws IllegalArgumentException if durationMillis is negative
+         */
         public Builder durationMillis(long durationMillis) {
+            if (durationMillis < 0) {
+                throw new IllegalArgumentException("durationMillis must not be negative");
+            }
             this.durationMillis = durationMillis;
             return this;
         }
 
+        /**
+         * Builds the AnalysisResult instance.
+         *
+         * @return the built AnalysisResult
+         * @throws NullPointerException if required fields are not set
+         */
         public AnalysisResult build() {
             return new AnalysisResult(this);
         }
