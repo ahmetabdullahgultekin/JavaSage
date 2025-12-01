@@ -194,7 +194,10 @@ public final class SourceLocation {
     }
 
     /**
-     * Builder for SourceLocation.
+     * Builder for creating SourceLocation instances.
+     *
+     * <p>All fields are optional with defaults of null for filePath
+     * and -1 for line/column numbers (indicating unknown).
      */
     public static final class Builder {
         private Path filePath;
@@ -206,11 +209,24 @@ public final class SourceLocation {
         private Builder() {
         }
 
+        /**
+         * Sets the file path.
+         *
+         * @param filePath the source file path, may be null
+         * @return this builder
+         */
         public Builder filePath(Path filePath) {
             this.filePath = filePath;
             return this;
         }
 
+        /**
+         * Sets the starting line number.
+         *
+         * @param startLine the line number (1-based), or -1 if unknown
+         * @return this builder
+         * @throws IllegalArgumentException if startLine is less than -1
+         */
         public Builder startLine(int startLine) {
             if (startLine < -1) {
                 throw new IllegalArgumentException("startLine must be >= -1");
@@ -219,6 +235,13 @@ public final class SourceLocation {
             return this;
         }
 
+        /**
+         * Sets the starting column number.
+         *
+         * @param startColumn the column number (1-based), or -1 if unknown
+         * @return this builder
+         * @throws IllegalArgumentException if startColumn is less than -1
+         */
         public Builder startColumn(int startColumn) {
             if (startColumn < -1) {
                 throw new IllegalArgumentException("startColumn must be >= -1");
@@ -227,6 +250,13 @@ public final class SourceLocation {
             return this;
         }
 
+        /**
+         * Sets the ending line number.
+         *
+         * @param endLine the line number (1-based), or -1 if unknown
+         * @return this builder
+         * @throws IllegalArgumentException if endLine is less than -1
+         */
         public Builder endLine(int endLine) {
             if (endLine < -1) {
                 throw new IllegalArgumentException("endLine must be >= -1");
@@ -235,6 +265,13 @@ public final class SourceLocation {
             return this;
         }
 
+        /**
+         * Sets the ending column number.
+         *
+         * @param endColumn the column number (1-based), or -1 if unknown
+         * @return this builder
+         * @throws IllegalArgumentException if endColumn is less than -1
+         */
         public Builder endColumn(int endColumn) {
             if (endColumn < -1) {
                 throw new IllegalArgumentException("endColumn must be >= -1");
@@ -243,6 +280,11 @@ public final class SourceLocation {
             return this;
         }
 
+        /**
+         * Builds the SourceLocation instance.
+         *
+         * @return the built SourceLocation
+         */
         public SourceLocation build() {
             return new SourceLocation(this);
         }

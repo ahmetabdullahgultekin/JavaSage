@@ -279,7 +279,9 @@ public final class Relationship {
     }
 
     /**
-     * Builder for Relationship.
+     * Builder for creating Relationship instances.
+     *
+     * <p>Required fields: {@code sourceClass}, {@code targetClass}, {@code type}.
      */
     public static final class Builder {
         private String sourceClass;
@@ -292,6 +294,13 @@ public final class Relationship {
         private Builder() {
         }
 
+        /**
+         * Sets the source class name (required).
+         *
+         * @param sourceClass the source class name
+         * @return this builder
+         * @throws IllegalArgumentException if sourceClass is null or blank
+         */
         public Builder sourceClass(String sourceClass) {
             if (sourceClass == null || sourceClass.isBlank()) {
                 throw new IllegalArgumentException("sourceClass must not be null or blank");
@@ -300,6 +309,13 @@ public final class Relationship {
             return this;
         }
 
+        /**
+         * Sets the target class name (required).
+         *
+         * @param targetClass the target class name
+         * @return this builder
+         * @throws IllegalArgumentException if targetClass is null or blank
+         */
         public Builder targetClass(String targetClass) {
             if (targetClass == null || targetClass.isBlank()) {
                 throw new IllegalArgumentException("targetClass must not be null or blank");
@@ -308,26 +324,57 @@ public final class Relationship {
             return this;
         }
 
+        /**
+         * Sets the relationship type (required).
+         *
+         * @param type the relationship type
+         * @return this builder
+         * @throws NullPointerException if type is null
+         */
         public Builder type(RelationshipType type) {
             this.type = Objects.requireNonNull(type, "type must not be null");
             return this;
         }
 
+        /**
+         * Sets an optional label for the relationship.
+         *
+         * @param label the relationship label, may be null
+         * @return this builder
+         */
         public Builder label(String label) {
             this.label = label;
             return this;
         }
 
+        /**
+         * Sets the cardinality at the source end.
+         *
+         * @param cardinality the source cardinality, may be null
+         * @return this builder
+         */
         public Builder sourceCardinality(Cardinality cardinality) {
             this.sourceCardinality = cardinality;
             return this;
         }
 
+        /**
+         * Sets the cardinality at the target end.
+         *
+         * @param cardinality the target cardinality, may be null
+         * @return this builder
+         */
         public Builder targetCardinality(Cardinality cardinality) {
             this.targetCardinality = cardinality;
             return this;
         }
 
+        /**
+         * Builds the Relationship instance.
+         *
+         * @return the built Relationship
+         * @throws NullPointerException if required fields are not set
+         */
         public Relationship build() {
             return new Relationship(this);
         }
