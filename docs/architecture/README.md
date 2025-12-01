@@ -444,6 +444,214 @@ Additional intranet hosts can be configured in `javasage.yaml`.
 
 ---
 
+## Development Roadmap
+
+### Phase 1: Core Documentation Engine (Current)
+
+The initial release focuses on the core documentation pipeline:
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         PHASE 1 - CORE FEATURES                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  ✅ Code Parsing           - JavaParser AST analysis                     │
+│  ✅ Documentation Gen      - Markdown, HTML output                       │
+│  ✅ Diagram Generation     - PlantUML, Mermaid class/package diagrams    │
+│  ✅ AI-Powered Comments    - Ollama integration with model selection     │
+│  ✅ Flexible Model System  - Profiles, fallback, auto-detection          │
+│  ✅ CLI Interface          - Full command-line support                   │
+│  ✅ Configuration System   - YAML-based, externalized                    │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Phase 2: SE-Checklist Analysis (Planned)
+
+Intelligent code quality analysis based on Software Engineering best practices.
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 2 - SE-CHECKLIST ANALYSIS                       │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  📋 SOLID Principles Analysis                                            │
+│     ├── Single Responsibility detection                                  │
+│     ├── Open/Closed principle evaluation                                 │
+│     ├── Liskov Substitution verification                                 │
+│     ├── Interface Segregation checking                                   │
+│     └── Dependency Inversion analysis                                    │
+│                                                                          │
+│  🔍 Code Smell Detection                                                 │
+│     ├── God Object / Large Class                                         │
+│     ├── Long Method                                                      │
+│     ├── Feature Envy                                                     │
+│     ├── Shotgun Surgery                                                  │
+│     ├── Dead Code                                                        │
+│     └── Magic Numbers                                                    │
+│                                                                          │
+│  ⚠️ Anti-Pattern Identification                                          │
+│     ├── Big Ball of Mud                                                  │
+│     ├── Golden Hammer                                                    │
+│     ├── Copy-Paste Programming                                           │
+│     ├── Hard Coding                                                      │
+│     └── Premature Optimization                                           │
+│                                                                          │
+│  📊 Clean Code Metrics                                                   │
+│     ├── Cyclomatic complexity                                            │
+│     ├── Coupling metrics                                                 │
+│     ├── Cohesion analysis                                                │
+│     └── Naming convention checks                                         │
+│                                                                          │
+│  🔒 Security Hints                                                       │
+│     ├── Input validation gaps                                            │
+│     ├── Hardcoded credentials detection                                  │
+│     ├── SQL injection risks                                              │
+│     └── Sensitive data exposure                                          │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Phase 2 Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     SE-CHECKLIST ANALYSIS PIPELINE                       │
+│                                                                          │
+│  ┌────────────┐    ┌────────────┐    ┌────────────┐    ┌────────────┐  │
+│  │   PARSE    │───►│  ANALYZE   │───►│  EVALUATE  │───►│   REPORT   │  │
+│  │            │    │            │    │            │    │            │  │
+│  │ JavaParser │    │ Structure  │    │ SE-Rules   │    │ Compliance │  │
+│  │    AST     │    │  Metrics   │    │    AI      │    │   Report   │  │
+│  └────────────┘    └────────────┘    └────────────┘    └────────────┘  │
+│                                                                          │
+│  New Module: javasage-checker                                            │
+│  ├── io.javasage.checker.rules/      # Rule definitions                  │
+│  ├── io.javasage.checker.solid/      # SOLID analyzers                   │
+│  ├── io.javasage.checker.smells/     # Code smell detectors              │
+│  ├── io.javasage.checker.security/   # Security analyzers                │
+│  └── io.javasage.checker.report/     # Report generators                 │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Phase 2 Configuration (Preview)
+
+```yaml
+# javasage.yaml - Phase 2 additions
+analysis:
+  se-checklist:
+    enabled: true
+
+    # Rule categories to enable
+    checks:
+      solid-principles: true
+      code-smells: true
+      anti-patterns: true
+      clean-code: true
+      security-hints: true
+
+    # AI-assisted analysis (uses same model selection system)
+    ai-analysis:
+      enabled: true
+      # Uses ai.models configuration from Phase 1
+
+    # Severity levels to report
+    report-levels:
+      - error      # Critical issues, must fix
+      - warning    # Should fix, code quality concern
+      - suggestion # Nice to have, minor improvement
+
+    # Thresholds for metrics
+    thresholds:
+      max-method-lines: 30
+      max-class-lines: 500
+      max-cyclomatic-complexity: 10
+      max-method-parameters: 5
+      min-comment-ratio: 0.1
+
+    # Output configuration
+    output:
+      format: "markdown"          # markdown, html, json
+      include-in-docs: true       # Add to main documentation
+      separate-report: true       # Also create standalone report
+      report-file: "se-compliance-report"
+```
+
+#### Phase 2 CLI (Preview)
+
+```bash
+# Full analysis with SE checklist
+javasage analyze --source ./project --se-checklist
+
+# Only SE checklist report (no documentation)
+javasage check --source ./project --output ./report
+
+# Check specific categories
+javasage check --source ./project --checks solid,security
+
+# Set severity threshold
+javasage check --source ./project --min-severity warning
+
+# JSON output for CI/CD integration
+javasage check --source ./project --format json --output ./report.json
+```
+
+#### Phase 2 Sample Output (Preview)
+
+```markdown
+# SE Checklist Compliance Report
+
+**Project:** my-java-project
+**Analyzed:** 2024-01-15 10:30:00
+**Files:** 45 | **Classes:** 62 | **Methods:** 312
+
+## Summary
+
+| Category | Pass | Warn | Fail |
+|----------|------|------|------|
+| SOLID Principles | 18 | 5 | 2 |
+| Code Smells | 45 | 12 | 3 |
+| Anti-Patterns | 8 | 2 | 0 |
+| Security | 15 | 1 | 1 |
+
+**Overall Score:** 78/100 ⭐⭐⭐⭐
+
+## SOLID Principles
+
+### ❌ Single Responsibility Violations
+
+| Class | Issue | Suggestion |
+|-------|-------|------------|
+| `UserService` | Handles auth AND profiles | Split into `AuthService` and `ProfileService` |
+| `OrderManager` | 15 responsibilities detected | Extract order processing, validation, notification |
+
+### ⚠️ Dependency Inversion Issues
+
+| Class | Issue | Suggestion |
+|-------|-------|------------|
+| `PaymentProcessor` | Directly depends on `StripeClient` | Inject `PaymentGateway` interface |
+
+## Code Smells Detected
+
+| Smell | Location | Severity | AI Suggestion |
+|-------|----------|----------|---------------|
+| Long Method | `OrderService:processOrder()` (120 lines) | ⚠️ Warning | Extract validation, calculation, persistence |
+| God Object | `ApplicationManager` (45 dependencies) | ❌ Error | Split by domain responsibility |
+| Magic Number | `PricingEngine:42` | 💡 Suggestion | Extract to `MAX_DISCOUNT_PERCENT` constant |
+```
+
+### Future Phases (Ideas)
+
+| Phase | Feature | Description |
+|-------|---------|-------------|
+| Phase 3 | IDE Integration | VS Code / IntelliJ plugins |
+| Phase 4 | CI/CD Integration | GitHub Actions, GitLab CI support |
+| Phase 5 | Historical Analysis | Track quality metrics over time |
+| Phase 6 | Team Dashboards | Web UI for team code quality |
+
+---
+
 ## Related Documents
 
 - [Module Details](modules.md)
