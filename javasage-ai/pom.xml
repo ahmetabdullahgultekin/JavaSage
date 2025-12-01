@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.javasage</groupId>
+        <artifactId>javasage-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>javasage-ai</artifactId>
+    <packaging>jar</packaging>
+
+    <name>JavaSage AI</name>
+    <description>AI/LLM integration for intelligent documentation generation</description>
+
+    <dependencies>
+        <!-- Internal: API module -->
+        <dependency>
+            <groupId>io.javasage</groupId>
+            <artifactId>javasage-api</artifactId>
+        </dependency>
+
+        <!-- HTTP Client: For Ollama API calls -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+        </dependency>
+
+        <!-- JSON Processing: Request/Response serialization -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

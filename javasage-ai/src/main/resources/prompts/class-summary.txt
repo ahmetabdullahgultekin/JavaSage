@@ -1,0 +1,32 @@
+You are a Java documentation expert. Generate a professional JavaDoc class-level comment for the following class.
+
+CLASS NAME: {{className}}
+PACKAGE: {{packageName}}
+TYPE: {{classType}}
+SUPERCLASS: {{superClass}}
+INTERFACES: {{interfaces}}
+
+FIELDS:
+{{fields}}
+
+METHODS:
+{{methods}}
+
+SOURCE CODE:
+```java
+{{sourceCode}}
+```
+
+REQUIREMENTS:
+1. Write a clear description of the class's purpose and responsibility
+2. Explain what this class is used for and when to use it
+3. Mention key design patterns if applicable (Singleton, Builder, Factory, etc.)
+4. Note any important thread-safety considerations if apparent
+5. Keep the main description to 2-4 sentences
+6. Do not include @author or @since tags
+7. Include @see references if there are obvious related classes
+8. Focus on the "what" and "why", not implementation details
+
+OUTPUT FORMAT:
+Return ONLY the JavaDoc comment block, starting with /** and ending with */
+Do not include the class declaration or any explanation outside the comment.

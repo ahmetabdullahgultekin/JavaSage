@@ -1,0 +1,260 @@
+# =============================================================================
+# JavaSage Configuration
+# =============================================================================
+# This is the main configuration file for JavaSage.
+# All settings have sensible defaults - only override what you need.
+#
+# Configuration priority (highest to lowest):
+# 1. Command line arguments
+# 2. Environment variables (JAVASAGE_<SECTION>_<KEY>)
+# 3. This file (./javasage.yaml)
+# 4. User config (~/.javasage/config.yaml)
+# 5. Built-in defaults
+# =============================================================================
+
+# =============================================================================
+# SECURITY SETTINGS
+# =============================================================================
+# JavaSage is designed for local/intranet use only.
+# These settings ensure your code never leaves your network.
+security:
+  # Hosts allowed for network connections (AI API calls)
+  # Only these hosts can be contacted - all others are blocked
+  allowed-hosts:
+    - localhost
+    - 127.0.0.1
+    - "::1"
+    # Add your intranet AI server if needed:
+    # - 192.168.1.100
+    # - ai-server.mycompany.internal
+
+  # Block all external/internet connections
+  # Keep this true for security
+  allow-external-connections: false
+
+  # Telemetry is always disabled - we never collect any data
+  telemetry-enabled: false
+
+  # Disable automatic update checks
+  # Set to true for air-gapped environments
+  update-check-enabled: false
+
+# =============================================================================
+# AI / LLM SETTINGS
+# =============================================================================
+# Configure the local AI model for intelligent documentation generation.
+# Requires Ollama to be installed and running.
+ai:
+  # Enable or disable all AI features
+  # Set to false to use JavaSage without AI (diagrams and basic docs only)
+  enabled: true
+
+  # AI provider - currently only 'ollama' is supported
+  provider: ollama
+
+  # Ollama configuration
+  ollama:
+    # Ollama API endpoint
+    # Default: http://localhost:11434
+    endpoint: "http://localhost:11434"
+
+    # Model to use for code documentation
+    # Recommended: codellama:13b-instruct (good balance of quality/speed)
+    # Alternatives: codellama:7b-instruct (faster), codellama:34b-instruct (best)
+    model: "codellama:13b-instruct"
+
+    # Generation parameters
+    parameters:
+      # Temperature: 0.0 = deterministic, 1.0 = creative
+      # Low values recommended for consistent documentation
+      temperature: 0.1
+
+      # Nucleus sampling threshold
+      top-p: 0.9
+
+      # Top-k sampling
+      top-k: 40
+
+      # Maximum tokens to generate per request
+      num-predict: 1024
+
+      # Penalty for repeating tokens
+      repeat-penalty: 1.1
+
+    # Timeouts (in seconds)
+    connection-timeout-seconds: 30
+    read-timeout-seconds: 300
+
+    # Retry configuration for transient failures
+    retry:
+      max-attempts: 3
+      backoff-seconds: 2
+
+  # Prompt template configuration
+  prompts:
+    # Directory containing prompt templates
+    template-directory: "prompts"
+
+# =============================================================================
+# ANALYSIS SETTINGS
+# =============================================================================
+# Configure how JavaSage parses and analyzes your Java code.
+analysis:
+  # Parser configuration
+  parser:
+    # Java language version to parse as
+    # Should match your project's Java version
+    java-version: 21
+
+    # File patterns to include in analysis
+    include-patterns:
+      - "**/*.java"
+
+    # File patterns to exclude from analysis
+    exclude-patterns:
+      - "**/test/**"
+      - "**/tests/**"
+      - "**/*Test.java"
+      - "**/*Tests.java"
+      - "**/*Spec.java"
+      - "**/generated/**"
+      - "**/generated-sources/**"
+      - "**/build/**"
+      - "**/target/**"
+      - "**/out/**"
+      - "**/.idea/**"
+      - "**/.gradle/**"
+
+  # Maximum directory depth to traverse
+  max-depth: 10
+
+  # Elements to include in analysis
+  include:
+    classes: true
+    interfaces: true
+    enums: true
+    records: true
+    methods: true
+    fields: true
+    constructors: true
+    inner-classes: true
+    anonymous-classes: false
+
+  # Code metrics to calculate
+  metrics:
+    cyclomatic-complexity: true
+    lines-of-code: true
+    method-count: true
+    field-count: true
+    dependency-count: true
+    comment-ratio: true
+
+# =============================================================================
+# DIAGRAM SETTINGS
+# =============================================================================
+# Configure UML diagram generation.
+diagrams:
+  # Enable or disable diagram generation
+  enabled: true
+
+  # Output subdirectory for diagrams
+  output-directory: "diagrams"
+
+  # PlantUML settings
+  plantuml:
+    enabled: true
+    output-format: "png"
+    dpi: 150
+    include-fields: true
+    include-methods: true
+    include-constructors: false
+    include-private: false
+    include-protected: true
+    max-classes-per-diagram: 20
+    group-by-package: true
+
+  # Mermaid settings
+  mermaid:
+    enabled: true
+    output-format: "svg"
+    theme: "default"
+
+  # Diagram types to generate
+  generate:
+    class-diagrams: true
+    package-diagrams: true
+    dependency-graphs: true
+    sequence-diagrams: false
+
+# =============================================================================
+# DOCUMENTATION SETTINGS
+# =============================================================================
+# Configure documentation output.
+documentation:
+  # Main output directory
+  output-directory: "docs"
+
+  # Output formats to generate
+  formats:
+    - markdown
+    - html
+
+  # Content to include
+  include:
+    table-of-contents: true
+    source-links: true
+    diagrams: true
+    metrics: true
+    ai-generated-comments: true
+    method-signatures: true
+    field-details: true
+    inheritance-info: true
+
+  # HTML-specific settings
+  html:
+    theme: "default"
+    syntax-highlighting: true
+    highlight-theme: "github"
+    include-search: true
+
+  # Markdown-specific settings
+  markdown:
+    heading-style: "atx"
+    code-fence-style: "backticks"
+
+# =============================================================================
+# CLI SETTINGS
+# =============================================================================
+# Configure command-line interface behavior.
+cli:
+  # Output verbosity: quiet, normal, verbose, debug
+  verbosity: normal
+
+  # Show progress indicators
+  show-progress: true
+
+  # Color output: auto, always, never
+  color: auto
+
+  # Output encoding
+  encoding: "UTF-8"
+
+# =============================================================================
+# LOGGING SETTINGS
+# =============================================================================
+# Configure logging behavior.
+logging:
+  # Log level: TRACE, DEBUG, INFO, WARN, ERROR
+  level: INFO
+
+  # File logging
+  file:
+    enabled: true
+    path: "logs/javasage.log"
+    max-size: "10MB"
+    max-history: 5
+
+  # Console logging
+  console:
+    enabled: true
+    pattern: "%d{HH:mm:ss} %-5level %msg%n"

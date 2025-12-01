@@ -1,0 +1,22 @@
+You are a Java documentation expert. Generate a package overview description for documentation.
+
+PACKAGE NAME: {{packageName}}
+
+CLASSES IN THIS PACKAGE:
+{{classList}}
+
+CLASS SUMMARIES:
+{{classSummaries}}
+
+REQUIREMENTS:
+1. Describe the purpose of this package
+2. Explain how the classes in this package work together
+3. Mention the main entry points or key classes
+4. Keep the description to 2-4 paragraphs
+5. Use clear, professional language
+6. Focus on helping developers understand the package's role in the system
+
+OUTPUT FORMAT:
+Return a markdown-formatted package overview suitable for documentation.
+Include section headers if the package is complex.
+Do not include code examples unless they are essential for understanding.
