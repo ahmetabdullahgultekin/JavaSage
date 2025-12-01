@@ -112,7 +112,7 @@ public class SimpleTemplateEngine implements TemplateEngine {
 
     private String processSections(String template, Map<String, Object> context) {
         Matcher matcher = SECTION_PATTERN.matcher(template);
-        StringBuffer result = new StringBuffer();
+        StringBuilder result = new StringBuilder();
 
         while (matcher.find()) {
             String varName = matcher.group(1);
@@ -154,7 +154,7 @@ public class SimpleTemplateEngine implements TemplateEngine {
 
     private String processInvertedSections(String template, Map<String, Object> context) {
         Matcher matcher = INVERTED_PATTERN.matcher(template);
-        StringBuffer result = new StringBuffer();
+        StringBuilder result = new StringBuilder();
 
         while (matcher.find()) {
             String varName = matcher.group(1);
@@ -180,7 +180,7 @@ public class SimpleTemplateEngine implements TemplateEngine {
 
     private String processVariables(String template, Map<String, Object> context) {
         Matcher matcher = VARIABLE_PATTERN.matcher(template);
-        StringBuffer result = new StringBuffer();
+        StringBuilder result = new StringBuilder();
 
         while (matcher.find()) {
             String varName = matcher.group(1);

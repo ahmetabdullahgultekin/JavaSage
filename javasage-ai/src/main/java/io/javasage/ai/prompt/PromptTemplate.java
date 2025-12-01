@@ -95,7 +95,7 @@ public class PromptTemplate {
         Map<String, String> merged = new HashMap<>(defaultValues);
         merged.putAll(variables);
 
-        StringBuffer result = new StringBuffer();
+        StringBuilder result = new StringBuilder();
         Matcher matcher = VARIABLE_PATTERN.matcher(template);
 
         while (matcher.find()) {

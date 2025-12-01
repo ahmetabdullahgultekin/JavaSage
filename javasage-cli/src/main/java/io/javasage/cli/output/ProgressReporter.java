@@ -189,7 +189,7 @@ public class ProgressReporter {
             return result;
         } catch (Exception e) {
             spinnerThread.interrupt();
-            try { spinnerThread.join(); } catch (InterruptedException ignored) {}
+            try { spinnerThread.join(); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
             out.print("\r✗ " + message + " ".repeat(20) + "\n");
             throw new RuntimeException(e);
         }
