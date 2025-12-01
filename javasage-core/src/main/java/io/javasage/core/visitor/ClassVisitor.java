@@ -1,9 +1,20 @@
 package io.javasage.core.visitor;
 
-import com.github.javaparser.ast.body.*;
+import com.github.javaparser.ast.body.AnnotationDeclaration;
+import com.github.javaparser.ast.body.AnnotationMemberDeclaration;
+import com.github.javaparser.ast.body.BodyDeclaration;
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
+import com.github.javaparser.ast.body.EnumConstantDeclaration;
+import com.github.javaparser.ast.body.EnumDeclaration;
+import com.github.javaparser.ast.body.RecordDeclaration;
+import com.github.javaparser.ast.body.TypeDeclaration;
 import com.github.javaparser.ast.comments.JavadocComment;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
-import io.javasage.api.model.*;
+import io.javasage.api.model.ClassInfo;
+import io.javasage.api.model.ClassType;
+import io.javasage.api.model.FieldInfo;
+import io.javasage.api.model.MethodInfo;
+import io.javasage.api.model.Modifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

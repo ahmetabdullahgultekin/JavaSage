@@ -1,6 +1,8 @@
 package io.javasage.doc.viewmodel;
 
-import io.javasage.api.model.*;
+import io.javasage.api.model.ClassInfo;
+import io.javasage.api.model.FieldInfo;
+import io.javasage.api.model.MethodInfo;
 
 import java.util.HashMap;
 import java.util.List;

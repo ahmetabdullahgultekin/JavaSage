@@ -1,7 +1,14 @@
 package io.javasage.diagram.plantuml;
 
 import io.javasage.api.exception.GenerationException;
-import io.javasage.api.model.*;
+import io.javasage.api.model.AnalysisResult;
+import io.javasage.api.model.ClassInfo;
+import io.javasage.api.model.ClassType;
+import io.javasage.api.model.FieldInfo;
+import io.javasage.api.model.MethodInfo;
+import io.javasage.api.model.Modifier;
+import io.javasage.api.model.PackageInfo;
+import io.javasage.api.model.ProjectInfo;
 import io.javasage.api.service.DiagramGenerator;
 import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;

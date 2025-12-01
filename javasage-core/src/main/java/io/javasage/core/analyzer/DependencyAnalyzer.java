@@ -1,6 +1,11 @@
 package io.javasage.core.analyzer;
 
-import io.javasage.api.model.*;
+import io.javasage.api.model.ClassInfo;
+import io.javasage.api.model.FieldInfo;
+import io.javasage.api.model.MethodInfo;
+import io.javasage.api.model.PackageInfo;
+import io.javasage.api.model.ParameterInfo;
+import io.javasage.api.model.ProjectInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

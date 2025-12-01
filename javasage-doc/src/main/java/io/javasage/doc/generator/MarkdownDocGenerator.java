@@ -1,7 +1,16 @@
 package io.javasage.doc.generator;
 
 import io.javasage.api.exception.GenerationException;
-import io.javasage.api.model.*;
+import io.javasage.api.model.AnalysisResult;
+import io.javasage.api.model.ClassInfo;
+import io.javasage.api.model.ClassType;
+import io.javasage.api.model.CodeMetrics;
+import io.javasage.api.model.FieldInfo;
+import io.javasage.api.model.MethodInfo;
+import io.javasage.api.model.Modifier;
+import io.javasage.api.model.PackageInfo;
+import io.javasage.api.model.ParameterInfo;
+import io.javasage.api.model.ProjectInfo;
 import io.javasage.api.service.DocumentationGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
