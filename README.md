@@ -76,49 +76,88 @@ JavaSage is a self-hosted, security-first tool that automatically analyzes your 
 
 ### Prerequisites
 
-- **Java 21+** - [Download](https://adoptium.net/)
-- **Maven 3.9+** - [Download](https://maven.apache.org/download.cgi)
-- **Ollama** (for AI features) - [Download](https://ollama.com/)
+| Requirement | Version | Download |
+|-------------|---------|----------|
+| Java | 21+ | [Adoptium](https://adoptium.net/) |
+| Maven | 3.9+ | [Maven](https://maven.apache.org/download.cgi) |
+| Ollama | Latest | [Ollama](https://ollama.com/download) |
 
-### Installation
+### Installation (One-Time Setup)
 
 ```bash
-# Clone the repository
+# 1. Clone and build JavaSage
 git clone https://github.com/yourusername/javasage.git
 cd javasage
+mvn clean package -DskipTests
 
-# Build the project
-mvn clean install
-
-# (Optional) Install AI model based on your hardware
-# See "Model Profiles" section below for recommendations
+# 2. Install Ollama (download from https://ollama.com/download)
+# Then pull the AI model:
 ollama pull qwen2.5-coder:7b
-
-# Run JavaSage
-java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar --help
 ```
 
-### Basic Usage
+### Usage: Document Any Java Project
 
 ```bash
-# Analyze a project and generate documentation
-javasage analyze --source /path/to/your/project --output ./docs
+# Basic: Generate documentation for your project
+java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar \
+  analyze --source /path/to/your/java/project --output ./docs
 
-# Use a specific model profile based on your hardware
-javasage analyze --source ./project --model-profile high-quality
+# With AI-powered comments (recommended)
+java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar \
+  analyze --source ./my-project/src/main/java --output ./docs --ai-comments
 
-# Or specify a model directly
-javasage analyze --source ./project --model qwen2.5-coder:14b
-
-# Generate only diagrams
-javasage diagram --source /path/to/your/project --output ./diagrams
-
-# List available models and profiles
-javasage config --list-models
-
-# Detect installed Ollama models
-javasage config --detect-models
+# Short form (after setting up alias)
+javasage analyze -s ./my-project -o ./docs --ai-comments
 ```
+
+### Real-World Example
+
+```bash
+# You have a Spring Boot project at: C:/Projects/my-app
+# Generate full documentation:
+
+java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar \
+  analyze \
+  --source C:/Projects/my-app/src/main/java \
+  --output C:/Projects/my-app/documentation \
+  --ai-comments \
+  --model-profile balanced
+
+# Result: Open C:/Projects/my-app/documentation/index.html
+```
+
+### What Gets Generated
+
+```
+documentation/
+├── index.html              # Main page (open this!)
+├── README.md               # Project overview
+├── packages/               # Per-package docs
+│   └── com.example.*/
+│       ├── *.md            # Class documentation
+│       └── *.html
+└── diagrams/               # UML diagrams
+    ├── class-overview.png
+    └── package-*.png
+```
+
+### Quick Reference
+
+```bash
+# Full documentation with AI
+javasage analyze -s ./project -o ./docs --ai-comments
+
+# Only diagrams
+javasage diagram -s ./project -o ./diagrams
+
+# Markdown only (no HTML)
+javasage analyze -s ./project -o ./docs --formats markdown
+
+# List model profiles
+javasage config --list-profiles
+```
+
+For complete usage guide, see [Quick Start Guide](docs/user-guide/quick-start.md).
 
 ---
 
@@ -126,11 +165,11 @@ javasage config --detect-models
 
 | Document | Description |
 |----------|-------------|
-| [User Guide](docs/user-guide/README.md) | Installation, configuration, usage |
-| [Architecture](docs/architecture/README.md) | System design and module structure |
-| [Developer Guide](docs/developer-guide/README.md) | Building, testing, contributing |
-| [API Reference](docs/api/README.md) | Public API documentation |
+| [Quick Start Guide](docs/user-guide/quick-start.md) | Get started in 5 minutes |
+| [CLI Reference](docs/user-guide/cli-reference.md) | Complete command reference |
+| [User Guide](docs/user-guide/README.md) | Detailed usage guide |
 | [Configuration](docs/user-guide/configuration.md) | All configuration options |
+| [Architecture](docs/architecture/README.md) | System design and roadmap |
 
 ---
 
