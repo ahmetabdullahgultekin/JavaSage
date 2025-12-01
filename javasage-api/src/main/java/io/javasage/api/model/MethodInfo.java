@@ -31,6 +31,7 @@ public final class MethodInfo {
     private final String javadoc;
     private final String generatedComment;
     private final boolean constructor;
+    private final SourceLocation sourceLocation;
 
     private MethodInfo(Builder builder) {
         this.name = Objects.requireNonNull(builder.name, "name must not be null");
@@ -44,6 +45,7 @@ public final class MethodInfo {
         this.javadoc = builder.javadoc;
         this.generatedComment = builder.generatedComment;
         this.constructor = builder.constructor;
+        this.sourceLocation = builder.sourceLocation;
     }
 
     /**
@@ -73,7 +75,8 @@ public final class MethodInfo {
                 .body(this.body)
                 .javadoc(this.javadoc)
                 .generatedComment(this.generatedComment)
-                .constructor(this.constructor);
+                .constructor(this.constructor)
+                .sourceLocation(this.sourceLocation);
     }
 
     /**
@@ -173,6 +176,15 @@ public final class MethodInfo {
      */
     public boolean isConstructor() {
         return constructor;
+    }
+
+    /**
+     * Returns the source location where this method is defined.
+     *
+     * @return the source location, or null if not available
+     */
+    public SourceLocation getSourceLocation() {
+        return sourceLocation;
     }
 
     public boolean isPublic() {
@@ -296,6 +308,7 @@ public final class MethodInfo {
         private String javadoc;
         private String generatedComment;
         private boolean constructor;
+        private SourceLocation sourceLocation;
 
         private Builder() {
         }
@@ -422,6 +435,17 @@ public final class MethodInfo {
          */
         public Builder constructor(boolean constructor) {
             this.constructor = constructor;
+            return this;
+        }
+
+        /**
+         * Sets the source location.
+         *
+         * @param sourceLocation the source location
+         * @return this builder
+         */
+        public Builder sourceLocation(SourceLocation sourceLocation) {
+            this.sourceLocation = sourceLocation;
             return this;
         }
 

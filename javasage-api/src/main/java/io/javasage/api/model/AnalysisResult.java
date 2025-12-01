@@ -1,6 +1,7 @@
 package io.javasage.api.model;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -19,12 +20,14 @@ public final class AnalysisResult {
 
     private final ProjectInfo project;
     private final CodeMetrics metrics;
+    private final List<Relationship> relationships;
     private final Instant analysisTime;
     private final long durationMillis;
 
     private AnalysisResult(Builder builder) {
         this.project = Objects.requireNonNull(builder.project, "project must not be null");
         this.metrics = builder.metrics;
+        this.relationships = builder.relationships != null ? List.copyOf(builder.relationships) : List.of();
         this.analysisTime = builder.analysisTime != null ? builder.analysisTime : Instant.now();
         this.durationMillis = builder.durationMillis;
     }
@@ -48,6 +51,7 @@ public final class AnalysisResult {
         return new Builder()
                 .project(this.project)
                 .metrics(this.metrics)
+                .relationships(this.relationships.isEmpty() ? null : this.relationships)
                 .analysisTime(this.analysisTime)
                 .durationMillis(this.durationMillis);
     }
@@ -68,6 +72,19 @@ public final class AnalysisResult {
      */
     public CodeMetrics getMetrics() {
         return metrics;
+    }
+
+    /**
+     * Returns the discovered relationships between classes.
+     *
+     * <p>Relationships include inheritance, implementation, dependencies,
+     * and associations. These are used by {@link io.javasage.api.service.DiagramGenerator}
+     * to draw UML diagrams.
+     *
+     * @return immutable list of relationships, never null
+     */
+    public List<Relationship> getRelationships() {
+        return relationships;
     }
 
     /**
@@ -120,6 +137,7 @@ public final class AnalysisResult {
     public static final class Builder {
         private ProjectInfo project;
         private CodeMetrics metrics;
+        private List<Relationship> relationships;
         private Instant analysisTime;
         private long durationMillis;
 
@@ -149,6 +167,17 @@ public final class AnalysisResult {
          */
         public Builder metrics(CodeMetrics metrics) {
             this.metrics = metrics;
+            return this;
+        }
+
+        /**
+         * Sets the discovered relationships.
+         *
+         * @param relationships the relationships, may be null for empty list
+         * @return this builder
+         */
+        public Builder relationships(List<Relationship> relationships) {
+            this.relationships = relationships;
             return this;
         }
 

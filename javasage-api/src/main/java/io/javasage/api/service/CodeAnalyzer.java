@@ -44,6 +44,26 @@ public interface CodeAnalyzer {
     AnalysisResult analyze(Path sourcePath);
 
     /**
+     * Analyzes Java source code with progress reporting.
+     *
+     * <p>This overload allows callers to receive progress updates during
+     * analysis of large codebases and to cancel the operation by returning
+     * false from the callback.
+     *
+     * @param sourcePath the path to analyze (file or directory), must not be null
+     * @param callback   the progress callback, must not be null
+     * @return the analysis result containing project structure, never null
+     * @throws IllegalArgumentException                    if sourcePath or callback is null
+     * @throws io.javasage.api.exception.ParseException    if parsing fails due to syntax errors
+     * @throws io.javasage.api.exception.AnalysisException if analysis fails or was cancelled
+     * @see ProgressCallback
+     */
+    default AnalysisResult analyze(Path sourcePath, ProgressCallback callback) {
+        Objects.requireNonNull(callback, "callback must not be null");
+        return analyze(sourcePath);
+    }
+
+    /**
      * Checks if this analyzer supports the given path.
      *
      * <p>An analyzer supports a path if it can process the files at that location.

@@ -5,6 +5,7 @@ import io.javasage.api.model.DiagramType;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -43,6 +44,22 @@ public interface DiagramGenerator {
      * @throws io.javasage.api.exception.GenerationException if generation fails
      */
     List<Path> generateAll(AnalysisResult result, Path outputPath);
+
+    /**
+     * Generates all diagrams with progress reporting.
+     *
+     * @param result     the analysis result to generate diagrams from, must not be null
+     * @param outputPath the directory to write diagrams to, must not be null
+     * @param callback   the progress callback, must not be null
+     * @return list of paths to generated diagram files, never null
+     * @throws IllegalArgumentException                      if any parameter is null
+     * @throws io.javasage.api.exception.GenerationException if generation fails or was cancelled
+     * @see ProgressCallback
+     */
+    default List<Path> generateAll(AnalysisResult result, Path outputPath, ProgressCallback callback) {
+        Objects.requireNonNull(callback, "callback must not be null");
+        return generateAll(result, outputPath);
+    }
 
     /**
      * Generates a specific type of diagram.

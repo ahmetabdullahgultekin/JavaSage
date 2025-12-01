@@ -35,6 +35,7 @@ public final class ClassInfo {
     private final String javadoc;
     private final String generatedSummary;
     private final String sourceCode;
+    private final SourceLocation sourceLocation;
 
     // Cached combined list of all methods (constructors + methods)
     private final List<MethodInfo> allMethods;
@@ -56,6 +57,7 @@ public final class ClassInfo {
         this.javadoc = builder.javadoc;
         this.generatedSummary = builder.generatedSummary;
         this.sourceCode = builder.sourceCode;
+        this.sourceLocation = builder.sourceLocation;
 
         // Pre-compute and cache the combined methods list
         List<MethodInfo> combined = new ArrayList<>(this.constructors.size() + this.methods.size());
@@ -96,7 +98,8 @@ public final class ClassInfo {
                 .innerClasses(this.innerClasses.isEmpty() ? null : new ArrayList<>(this.innerClasses))
                 .javadoc(this.javadoc)
                 .generatedSummary(this.generatedSummary)
-                .sourceCode(this.sourceCode);
+                .sourceCode(this.sourceCode)
+                .sourceLocation(this.sourceLocation);
     }
 
     /**
@@ -243,6 +246,15 @@ public final class ClassInfo {
         return sourceCode;
     }
 
+    /**
+     * Returns the source location where this class is defined.
+     *
+     * @return the source location, or null if not available
+     */
+    public SourceLocation getSourceLocation() {
+        return sourceLocation;
+    }
+
     public boolean isClass() {
         return classType == ClassType.CLASS;
     }
@@ -328,6 +340,7 @@ public final class ClassInfo {
         private String javadoc;
         private String generatedSummary;
         private String sourceCode;
+        private SourceLocation sourceLocation;
 
         private Builder() {
         }
@@ -517,6 +530,17 @@ public final class ClassInfo {
          */
         public Builder sourceCode(String sourceCode) {
             this.sourceCode = sourceCode;
+            return this;
+        }
+
+        /**
+         * Sets the source location.
+         *
+         * @param sourceLocation the source location
+         * @return this builder
+         */
+        public Builder sourceLocation(SourceLocation sourceLocation) {
+            this.sourceLocation = sourceLocation;
             return this;
         }
 

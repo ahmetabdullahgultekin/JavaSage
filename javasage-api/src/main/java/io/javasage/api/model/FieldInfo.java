@@ -25,6 +25,7 @@ public final class FieldInfo {
     private final List<String> annotations;
     private final String initializer;
     private final String javadoc;
+    private final SourceLocation sourceLocation;
 
     private FieldInfo(Builder builder) {
         this.name = Objects.requireNonNull(builder.name, "name must not be null");
@@ -33,6 +34,7 @@ public final class FieldInfo {
         this.annotations = builder.annotations != null ? List.copyOf(builder.annotations) : List.of();
         this.initializer = builder.initializer;
         this.javadoc = builder.javadoc;
+        this.sourceLocation = builder.sourceLocation;
     }
 
     /**
@@ -57,7 +59,8 @@ public final class FieldInfo {
                 .modifiers(this.modifiers.isEmpty() ? null : Set.copyOf(this.modifiers))
                 .annotations(this.annotations.isEmpty() ? null : new ArrayList<>(this.annotations))
                 .initializer(this.initializer)
-                .javadoc(this.javadoc);
+                .javadoc(this.javadoc)
+                .sourceLocation(this.sourceLocation);
     }
 
     /**
@@ -112,6 +115,15 @@ public final class FieldInfo {
      */
     public String getJavadoc() {
         return javadoc;
+    }
+
+    /**
+     * Returns the source location where this field is defined.
+     *
+     * @return the source location, or null if not available
+     */
+    public SourceLocation getSourceLocation() {
+        return sourceLocation;
     }
 
     public boolean isPublic() {
@@ -174,6 +186,7 @@ public final class FieldInfo {
         private List<String> annotations;
         private String initializer;
         private String javadoc;
+        private SourceLocation sourceLocation;
 
         private Builder() {
         }
@@ -249,6 +262,17 @@ public final class FieldInfo {
          */
         public Builder javadoc(String javadoc) {
             this.javadoc = javadoc;
+            return this;
+        }
+
+        /**
+         * Sets the source location.
+         *
+         * @param sourceLocation the source location
+         * @return this builder
+         */
+        public Builder sourceLocation(SourceLocation sourceLocation) {
+            this.sourceLocation = sourceLocation;
             return this;
         }
 

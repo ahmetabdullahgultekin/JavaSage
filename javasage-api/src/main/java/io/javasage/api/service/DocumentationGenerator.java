@@ -6,6 +6,7 @@ import io.javasage.api.model.PackageInfo;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Service interface for generating documentation output.
@@ -44,6 +45,22 @@ public interface DocumentationGenerator {
      * @throws io.javasage.api.exception.GenerationException if generation fails
      */
     List<Path> generate(AnalysisResult result, Path outputPath);
+
+    /**
+     * Generates complete documentation with progress reporting.
+     *
+     * @param result     the analysis result to document, must not be null
+     * @param outputPath the directory to write documentation to, must not be null
+     * @param callback   the progress callback, must not be null
+     * @return list of paths to generated documentation files, never null
+     * @throws IllegalArgumentException                      if any parameter is null
+     * @throws io.javasage.api.exception.GenerationException if generation fails or was cancelled
+     * @see ProgressCallback
+     */
+    default List<Path> generate(AnalysisResult result, Path outputPath, ProgressCallback callback) {
+        Objects.requireNonNull(callback, "callback must not be null");
+        return generate(result, outputPath);
+    }
 
     /**
      * Generates documentation for a single class.
