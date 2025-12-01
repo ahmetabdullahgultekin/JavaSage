@@ -72,7 +72,9 @@ security:
 
 ## AI Settings
 
-Configure AI/LLM integration.
+Configure AI/LLM integration with flexible model selection.
+
+### Basic AI Configuration
 
 ```yaml
 ai:
@@ -81,36 +83,88 @@ ai:
 
   # AI provider (currently only 'ollama' supported)
   provider: ollama
+```
 
-  # Ollama-specific settings
+### Model Selection
+
+JavaSage provides a flexible model selection system with hardware-optimized profiles.
+
+```yaml
+ai:
+  models:
+    # Option 1: Use a profile (recommended)
+    # Profiles are optimized for different hardware tiers
+    default-profile: "balanced"
+
+    # Option 2: Specify model directly (overrides profile)
+    # default-model: "qwen2.5-coder:14b"
+
+    # Auto-detect best available model from Ollama
+    auto-detect: false
+
+    # Fallback chain if preferred model unavailable
+    fallback-order:
+      - "qwen2.5-coder:7b"
+      - "qwen2.5-coder:3b"
+      - "qwen3-coder:30b"
+      - "deepseek-coder-v2:16b"
+      - "codellama:13b-instruct"
+```
+
+### Model Profiles
+
+Hardware-optimized presets for easy selection:
+
+| Profile | Model | VRAM | RAM | Quality | Description |
+|---------|-------|------|-----|---------|-------------|
+| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Fast, low resource usage |
+| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Best balance |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Higher quality output |
+| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | MoE, agentic tasks |
+| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+
+**Profile Configuration Example:**
+
+```yaml
+ai:
+  models:
+    profiles:
+      balanced:
+        model: "qwen2.5-coder:7b"
+        description: "Best balance of quality and speed"
+        min-vram-gb: 6
+        min-ram-gb: 16
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          num-predict: 2048
+          num-ctx: 8192
+```
+
+### Supported Models Registry
+
+Complete list of tested and supported models:
+
+| Model | Family | Parameters | VRAM | Context | HumanEval |
+|-------|--------|------------|------|---------|-----------|
+| `qwen2.5-coder:3b` | Qwen2.5 | 3B | ~3 GB | 32K | 75% |
+| `qwen2.5-coder:7b` | Qwen2.5 | 7B | ~6 GB | 128K | **88.4%** |
+| `qwen2.5-coder:14b` | Qwen2.5 | 14B | ~12 GB | 128K | 89% |
+| `qwen2.5-coder:32b` | Qwen2.5 | 32B | ~24 GB | 128K | 92% |
+| `qwen3-coder:30b` | Qwen3 | 30B (3.3B active) | ~18 GB | 256K | - |
+| `deepseek-coder-v2:16b` | DeepSeek | 16B | ~12 GB | 128K | - |
+| `codellama:7b-instruct` | CodeLlama | 7B | ~5 GB | 16K | 45% |
+| `codellama:13b-instruct` | CodeLlama | 13B | ~8 GB | 16K | 50% |
+
+### Ollama Connection Settings
+
+```yaml
+ai:
   ollama:
     # Ollama API endpoint
     endpoint: "http://localhost:11434"
 
-    # Model to use for generation
-    # Options: codellama:7b-instruct, codellama:13b-instruct,
-    #          deepseek-coder:6.7b, mistral:7b, etc.
-    model: "codellama:13b-instruct"
-
-    # Model parameters
-    parameters:
-      # Temperature (0.0-1.0)
-      # Lower = more deterministic, higher = more creative
-      temperature: 0.1
-
-      # Top-p sampling (nucleus sampling)
-      top-p: 0.9
-
-      # Top-k sampling
-      top-k: 40
-
-      # Maximum tokens to generate per request
-      num-predict: 1024
-
-      # Repeat penalty (reduces repetition)
-      repeat-penalty: 1.1
-
-    # Connection timeouts
+    # Timeouts (in seconds)
     connection-timeout-seconds: 30
     read-timeout-seconds: 300  # 5 minutes for large responses
 
@@ -119,27 +173,45 @@ ai:
       max-attempts: 3
       backoff-seconds: 2
 
-  # Prompt configuration
+    # Health check settings
+    health-check:
+      enabled: true
+      timeout-seconds: 5
+```
+
+### Prompt Configuration
+
+```yaml
+ai:
   prompts:
     # Directory containing prompt templates
     template-directory: "prompts"
 
-    # Individual prompt file paths (relative to template-directory)
-    method-comment: "method-comment.txt"
-    class-summary: "class-summary.txt"
-    code-explanation: "code-explanation.txt"
-    package-overview: "package-overview.txt"
+    # Individual prompt file paths
+    templates:
+      method-comment: "method-comment.txt"
+      class-summary: "class-summary.txt"
+      code-explanation: "code-explanation.txt"
+      package-overview: "package-overview.txt"
 ```
 
-### Model Selection Guide
+### CLI Model Selection
 
-| Model | VRAM | Quality | Speed | Best For |
-|-------|------|---------|-------|----------|
-| `codellama:7b-instruct` | 8GB | Good | Fast | Quick docs, low resources |
-| `codellama:13b-instruct` | 16GB | Very Good | Medium | **Recommended default** |
-| `codellama:34b-instruct` | 40GB | Excellent | Slow | Best quality |
-| `deepseek-coder:6.7b` | 8GB | Very Good | Fast | Code-focused |
-| `mistral:7b` | 8GB | Good | Fast | General text |
+Override model via command line:
+
+```bash
+# Use a profile
+javasage analyze --source ./project --model-profile high-quality
+
+# Specify model directly
+javasage analyze --source ./project --model qwen2.5-coder:14b
+
+# List available profiles
+javasage config --list-profiles
+
+# Detect installed models
+javasage config --detect-models
+```
 
 ---
 
@@ -437,7 +509,7 @@ javasage analyze -s ./project
 ## Complete Example Configuration
 
 ```yaml
-# javasage.yaml - Full Example
+# javasage.yaml - Full Example with Model Selection
 
 security:
   allowed-hosts:
@@ -449,17 +521,35 @@ security:
 ai:
   enabled: true
   provider: ollama
+
+  # Model Selection (flexible system)
+  models:
+    # Use a profile (recommended)
+    default-profile: "balanced"
+
+    # Or specify model directly (overrides profile)
+    # default-model: "qwen2.5-coder:14b"
+
+    # Auto-detect best available
+    auto-detect: false
+
+    # Fallback chain
+    fallback-order:
+      - "qwen2.5-coder:7b"
+      - "qwen2.5-coder:3b"
+
+  # Ollama connection
   ollama:
     endpoint: "http://localhost:11434"
-    model: "codellama:13b-instruct"
-    parameters:
-      temperature: 0.1
-      num-predict: 1024
     connection-timeout-seconds: 30
     read-timeout-seconds: 300
     retry:
       max-attempts: 3
       backoff-seconds: 2
+
+  # Prompts
+  prompts:
+    template-directory: "prompts"
 
 analysis:
   parser:

@@ -114,7 +114,7 @@ No client is forced to depend on methods it doesn't use.
 | Pattern | Usage |
 |---------|-------|
 | **Builder** | `ClassInfo.builder()`, `MethodInfo.builder()`, etc. |
-| **Factory** | `LLMProviderFactory.createProvider()` |
+| **Factory** | `LLMProviderFactory.createProvider()`, `ModelProfileFactory` |
 
 ### Structural Patterns
 
@@ -122,14 +122,16 @@ No client is forced to depend on methods it doesn't use.
 |---------|-------|
 | **Adapter** | `OllamaProvider` adapts Ollama API to `LLMProvider` interface |
 | **Facade** | CLI commands provide simple interface to complex subsystems |
+| **Registry** | Model registry for supported models with metadata |
 
 ### Behavioral Patterns
 
 | Pattern | Usage |
 |---------|-------|
-| **Strategy** | Different `DiagramGenerator` strategies (PlantUML, Mermaid) |
+| **Strategy** | Different `DiagramGenerator` strategies (PlantUML, Mermaid), Model profiles |
 | **Template Method** | Base documentation generation with customizable steps |
 | **Iterator** | Traversing package/class hierarchies |
+| **Chain of Responsibility** | Model fallback chain for graceful degradation |
 
 ---
 

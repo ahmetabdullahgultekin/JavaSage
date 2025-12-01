@@ -44,6 +44,9 @@ security:
 # =============================================================================
 # Configure the local AI model for intelligent documentation generation.
 # Requires Ollama to be installed and running.
+#
+# JavaSage supports flexible model selection with hardware-based profiles.
+# Use --model-profile <name> or --model <model> via CLI to override.
 ai:
   # Enable or disable all AI features
   # Set to false to use JavaSage without AI (diagrams and basic docs only)
@@ -52,36 +55,198 @@ ai:
   # AI provider - currently only 'ollama' is supported
   provider: ollama
 
-  # Ollama configuration
+  # ---------------------------------------------------------------------------
+  # MODEL SELECTION
+  # ---------------------------------------------------------------------------
+  # Choose a model profile OR specify a direct model name.
+  # Profiles are predefined configurations optimized for different hardware.
+  #
+  # Usage:
+  #   CLI: javasage analyze --model-profile balanced
+  #   CLI: javasage analyze --model qwen2.5-coder:14b
+  #   Config: Set 'default-profile' or 'default-model' below
+  models:
+    # Use a profile name (recommended) - matches your hardware capabilities
+    # Options: lightweight, balanced, high-quality, high-end, maximum
+    default-profile: "balanced"
+
+    # OR specify a direct model name (overrides profile if set)
+    # default-model: "qwen2.5-coder:7b"
+
+    # Auto-detect available models and use best available
+    # If true, JavaSage will query Ollama and select the best installed model
+    auto-detect: false
+
+    # Fallback chain - if preferred model not available, try these in order
+    fallback-order:
+      - "qwen2.5-coder:7b"
+      - "qwen2.5-coder:3b"
+      - "qwen3-coder:30b"
+      - "deepseek-coder-v2:16b"
+      - "codellama:13b-instruct"
+      - "codellama:7b-instruct"
+
+    # ---------------------------------------------------------------------------
+    # MODEL PROFILES
+    # ---------------------------------------------------------------------------
+    # Hardware-optimized presets. Each profile specifies model and parameters.
+    #
+    # ┌─────────────────┬─────────────────────┬────────┬────────┬─────────────┐
+    # │ Profile         │ Model               │ VRAM   │ RAM    │ Quality     │
+    # ├─────────────────┼─────────────────────┼────────┼────────┼─────────────┤
+    # │ lightweight     │ qwen2.5-coder:3b    │ ~3 GB  │ 8 GB   │ ★★★☆☆       │
+    # │ balanced        │ qwen2.5-coder:7b    │ ~6 GB  │ 16 GB  │ ★★★★☆       │
+    # │ high-quality    │ qwen2.5-coder:14b   │ ~12 GB │ 32 GB  │ ★★★★★       │
+    # │ high-end        │ qwen3-coder:30b     │ ~18 GB │ 32 GB  │ ★★★★★       │
+    # │ maximum         │ qwen2.5-coder:32b   │ ~24 GB │ 64 GB  │ ★★★★★+      │
+    # └─────────────────┴─────────────────────┴────────┴────────┴─────────────┘
+    profiles:
+      # Lightweight - For low-end hardware (8GB RAM, integrated GPU)
+      lightweight:
+        model: "qwen2.5-coder:3b"
+        description: "Fast, low resource usage. Good for quick documentation."
+        min-vram-gb: 3
+        min-ram-gb: 8
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          top-k: 40
+          num-predict: 1024
+          num-ctx: 4096
+
+      # Balanced - DEFAULT - For most users (16GB RAM, 6GB+ VRAM)
+      balanced:
+        model: "qwen2.5-coder:7b"
+        description: "Best balance of quality and speed. Recommended for most users."
+        min-vram-gb: 6
+        min-ram-gb: 16
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          top-k: 40
+          num-predict: 2048
+          num-ctx: 8192
+
+      # High Quality - For better hardware (32GB RAM, 12GB+ VRAM)
+      high-quality:
+        model: "qwen2.5-coder:14b"
+        description: "Higher quality documentation with more detailed analysis."
+        min-vram-gb: 12
+        min-ram-gb: 32
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          top-k: 40
+          num-predict: 2048
+          num-ctx: 16384
+
+      # High-End - Qwen3 MoE architecture (32GB RAM, 18GB+ VRAM)
+      high-end:
+        model: "qwen3-coder:30b"
+        description: "Latest Qwen3 with MoE. Best for agentic tasks and complex analysis."
+        min-vram-gb: 18
+        min-ram-gb: 32
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          top-k: 40
+          num-predict: 4096
+          num-ctx: 32768
+
+      # Maximum - For high-end workstations (64GB RAM, 24GB+ VRAM)
+      maximum:
+        model: "qwen2.5-coder:32b"
+        description: "Maximum quality. Best documentation output possible."
+        min-vram-gb: 24
+        min-ram-gb: 64
+        parameters:
+          temperature: 0.1
+          top-p: 0.9
+          top-k: 40
+          num-predict: 4096
+          num-ctx: 32768
+
+    # ---------------------------------------------------------------------------
+    # SUPPORTED MODELS REGISTRY
+    # ---------------------------------------------------------------------------
+    # Complete list of tested and supported models with metadata.
+    # Used for validation, auto-detection, and documentation.
+    supported:
+      # Qwen2.5-Coder Series (Recommended - Best benchmarks)
+      - name: "qwen2.5-coder:3b"
+        family: "qwen2.5-coder"
+        parameters: "3B"
+        vram-gb: 3
+        context-window: 32768
+        benchmark-humaneval: 0.75
+        strengths: ["fast", "low-resource", "good-quality"]
+
+      - name: "qwen2.5-coder:7b"
+        family: "qwen2.5-coder"
+        parameters: "7B"
+        vram-gb: 6
+        context-window: 131072
+        benchmark-humaneval: 0.884
+        strengths: ["balanced", "high-quality", "efficient"]
+
+      - name: "qwen2.5-coder:14b"
+        family: "qwen2.5-coder"
+        parameters: "14B"
+        vram-gb: 12
+        context-window: 131072
+        benchmark-humaneval: 0.89
+        strengths: ["high-quality", "detailed-analysis"]
+
+      - name: "qwen2.5-coder:32b"
+        family: "qwen2.5-coder"
+        parameters: "32B"
+        vram-gb: 24
+        context-window: 131072
+        benchmark-humaneval: 0.92
+        strengths: ["maximum-quality", "best-accuracy"]
+
+      # Qwen3-Coder Series (Latest - MoE Architecture)
+      - name: "qwen3-coder:30b"
+        family: "qwen3-coder"
+        parameters: "30B (3.3B active)"
+        architecture: "MoE"
+        vram-gb: 18
+        context-window: 262144
+        strengths: ["agentic", "long-context", "efficient-moe"]
+
+      # DeepSeek-Coder Series (Strong reasoning)
+      - name: "deepseek-coder-v2:16b"
+        family: "deepseek-coder"
+        parameters: "16B"
+        vram-gb: 12
+        context-window: 131072
+        strengths: ["reasoning", "code-analysis"]
+
+      # CodeLlama Series (Legacy - Mature ecosystem)
+      - name: "codellama:7b-instruct"
+        family: "codellama"
+        parameters: "7B"
+        vram-gb: 5
+        context-window: 16384
+        benchmark-humaneval: 0.45
+        strengths: ["mature", "stable", "compatible"]
+
+      - name: "codellama:13b-instruct"
+        family: "codellama"
+        parameters: "13B"
+        vram-gb: 8
+        context-window: 16384
+        benchmark-humaneval: 0.50
+        strengths: ["mature", "stable", "compatible"]
+
+  # ---------------------------------------------------------------------------
+  # OLLAMA CONNECTION SETTINGS
+  # ---------------------------------------------------------------------------
   ollama:
     # Ollama API endpoint
-    # Default: http://localhost:11434
     endpoint: "http://localhost:11434"
 
-    # Model to use for code documentation
-    # Recommended: codellama:13b-instruct (good balance of quality/speed)
-    # Alternatives: codellama:7b-instruct (faster), codellama:34b-instruct (best)
-    model: "codellama:13b-instruct"
-
-    # Generation parameters
-    parameters:
-      # Temperature: 0.0 = deterministic, 1.0 = creative
-      # Low values recommended for consistent documentation
-      temperature: 0.1
-
-      # Nucleus sampling threshold
-      top-p: 0.9
-
-      # Top-k sampling
-      top-k: 40
-
-      # Maximum tokens to generate per request
-      num-predict: 1024
-
-      # Penalty for repeating tokens
-      repeat-penalty: 1.1
-
-    # Timeouts (in seconds)
+    # Timeouts (in seconds) - larger models may need longer timeouts
     connection-timeout-seconds: 30
     read-timeout-seconds: 300
 
@@ -90,10 +255,24 @@ ai:
       max-attempts: 3
       backoff-seconds: 2
 
-  # Prompt template configuration
+    # Health check settings
+    health-check:
+      enabled: true
+      timeout-seconds: 5
+
+  # ---------------------------------------------------------------------------
+  # PROMPT TEMPLATES
+  # ---------------------------------------------------------------------------
   prompts:
     # Directory containing prompt templates
     template-directory: "prompts"
+
+    # Individual prompt file paths (relative to template-directory)
+    templates:
+      method-comment: "method-comment.txt"
+      class-summary: "class-summary.txt"
+      code-explanation: "code-explanation.txt"
+      package-overview: "package-overview.txt"
 
 # =============================================================================
 # ANALYSIS SETTINGS

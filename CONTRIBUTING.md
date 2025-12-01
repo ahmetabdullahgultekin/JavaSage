@@ -139,7 +139,7 @@ public AIService(AIConfiguration config) {
 
 // DON'T: Hardcode values
 public AIService() {
-    this.modelName = "codellama:13b-instruct"; // Bad!
+    this.modelName = "qwen2.5-coder:7b"; // Bad! Use configuration instead
 }
 ```
 

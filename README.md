@@ -90,8 +90,9 @@ cd javasage
 # Build the project
 mvn clean install
 
-# (Optional) Install AI model for enhanced documentation
-ollama pull codellama:13b-instruct
+# (Optional) Install AI model based on your hardware
+# See "Model Profiles" section below for recommendations
+ollama pull qwen2.5-coder:7b
 
 # Run JavaSage
 java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar --help
@@ -103,14 +104,20 @@ java -jar javasage-cli/target/javasage-cli-1.0.0-SNAPSHOT.jar --help
 # Analyze a project and generate documentation
 javasage analyze --source /path/to/your/project --output ./docs
 
+# Use a specific model profile based on your hardware
+javasage analyze --source ./project --model-profile high-quality
+
+# Or specify a model directly
+javasage analyze --source ./project --model qwen2.5-coder:14b
+
 # Generate only diagrams
 javasage diagram --source /path/to/your/project --output ./diagrams
 
-# Generate documentation with AI-powered comments
-javasage analyze --source /path/to/your/project --output ./docs --ai-comments
+# List available models and profiles
+javasage config --list-models
 
-# Show configuration
-javasage config --show
+# Detect installed Ollama models
+javasage config --detect-models
 ```
 
 ---
@@ -158,6 +165,44 @@ JavaSage follows a **modular pipeline architecture** with clear separation of co
 
 ---
 
+## Model Selection
+
+JavaSage features a **flexible model selection system** with hardware-optimized profiles:
+
+### Model Profiles
+
+| Profile | Model | VRAM | RAM | Quality | Best For |
+|---------|-------|------|-----|---------|----------|
+| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Low-end hardware, fast results |
+| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Most users |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Better documentation quality |
+| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | Latest MoE, agentic tasks |
+| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+
+### Quick Model Setup
+
+```bash
+# Install model for your hardware tier
+ollama pull qwen2.5-coder:7b    # balanced (default)
+ollama pull qwen2.5-coder:14b   # high-quality
+ollama pull qwen3-coder:30b     # high-end (MoE)
+```
+
+### Using Model Profiles
+
+```bash
+# Use a profile (recommended)
+javasage analyze --source ./project --model-profile balanced
+
+# Or specify model directly
+javasage analyze --source ./project --model qwen2.5-coder:14b
+
+# Auto-detect best available model
+javasage analyze --source ./project --auto-detect-model
+```
+
+---
+
 ## Configuration
 
 JavaSage uses YAML configuration with sensible defaults:
@@ -167,15 +212,21 @@ JavaSage uses YAML configuration with sensible defaults:
 ai:
   enabled: true
   provider: ollama
-  ollama:
-    endpoint: "http://localhost:11434"
-    model: "codellama:13b-instruct"
+  models:
+    # Use a profile name (recommended)
+    default-profile: "balanced"
+    # Or specify model directly
+    # default-model: "qwen2.5-coder:14b"
+
+    # Fallback if preferred model unavailable
+    fallback-order:
+      - "qwen2.5-coder:7b"
+      - "qwen2.5-coder:3b"
 
 diagrams:
   enabled: true
   plantuml:
     output-format: "png"
-    include-private: false
 
 documentation:
   formats:
@@ -197,10 +248,19 @@ See [Configuration Guide](docs/user-guide/configuration.md) for all options.
 
 ### Recommended (With AI)
 
+Choose based on your hardware:
+
+| Profile | Model | RAM | VRAM | Quality |
+|---------|-------|-----|------|---------|
+| `lightweight` | qwen2.5-coder:3b | 8 GB | ~3 GB | ★★★☆☆ |
+| `balanced` | qwen2.5-coder:7b | 16 GB | ~6 GB | ★★★★☆ |
+| `high-quality` | qwen2.5-coder:14b | 32 GB | ~12 GB | ★★★★★ |
+| `high-end` | qwen3-coder:30b | 32 GB | ~18 GB | ★★★★★ |
+| `maximum` | qwen2.5-coder:32b | 64 GB | ~24 GB | ★★★★★+ |
+
 - **CPU**: Intel i5/AMD Ryzen 5 or better
-- **RAM**: 16 GB (32 GB for larger models)
-- **GPU**: NVIDIA with 8GB+ VRAM (optional, for faster AI)
-- **Storage**: 10 GB (including AI models)
+- **GPU**: NVIDIA/AMD with sufficient VRAM (see table above)
+- **Storage**: 5-20 GB (depending on model size)
 
 ---
 

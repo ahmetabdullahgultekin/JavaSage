@@ -46,8 +46,12 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 # Windows - Download from https://ollama.com/download
 
-# Pull a code model
-ollama pull codellama:13b-instruct
+# Pull a model based on your hardware (see Model Profiles below)
+ollama pull qwen2.5-coder:7b     # balanced (default, 6GB VRAM)
+# ollama pull qwen2.5-coder:3b   # lightweight (3GB VRAM)
+# ollama pull qwen2.5-coder:14b  # high-quality (12GB VRAM)
+# ollama pull qwen3-coder:30b    # high-end MoE (18GB VRAM)
+# ollama pull qwen2.5-coder:32b  # maximum (24GB VRAM)
 
 # Verify it's running
 curl http://localhost:11434/api/tags
@@ -107,6 +111,8 @@ javasage analyze [OPTIONS]
 | `-s, --source` | Source directory (required) | - |
 | `-o, --output` | Output directory | `./javasage-docs` |
 | `--ai-comments` | Enable AI comment generation | `false` |
+| `--model-profile` | Model profile: `lightweight`, `balanced`, `high-quality`, `high-end`, `maximum` | `balanced` |
+| `--model` | Direct model name (overrides profile) | - |
 | `--diagrams` | Diagram types: `all`, `class`, `package`, `none` | `all` |
 | `--formats` | Output formats: `html`, `markdown`, `all` | `all` |
 | `-c, --config` | Configuration file path | `./javasage.yaml` |
@@ -115,8 +121,14 @@ javasage analyze [OPTIONS]
 **Examples:**
 
 ```bash
-# Analyze with all features
+# Analyze with all features (uses default balanced profile)
 javasage analyze -s ./my-project -o ./docs --ai-comments --diagrams all
+
+# Use high-quality model profile for better documentation
+javasage analyze -s ./my-project -o ./docs --model-profile high-quality
+
+# Specify exact model
+javasage analyze -s ./my-project -o ./docs --model qwen3-coder:30b
 
 # Analyze specific packages
 javasage analyze -s ./my-project -o ./docs --packages "com.myapp.core,com.myapp.api"
@@ -167,7 +179,7 @@ javasage doc [OPTIONS]
 
 ### `config` - Configuration Utilities
 
-Manage configuration settings.
+Manage configuration settings and models.
 
 ```bash
 # Show current configuration
@@ -178,6 +190,18 @@ javasage config --init
 
 # Validate configuration
 javasage config --validate ./javasage.yaml
+
+# List available model profiles
+javasage config --list-profiles
+
+# List all supported models
+javasage config --list-models
+
+# Detect installed Ollama models
+javasage config --detect-models
+
+# Show model recommendations for your hardware
+javasage config --recommend-model
 ```
 
 ---
@@ -198,14 +222,34 @@ JavaSage uses YAML configuration. See [Configuration Reference](configuration.md
 # javasage.yaml
 ai:
   enabled: true
-  ollama:
-    endpoint: "http://localhost:11434"
-    model: "codellama:13b-instruct"
+  models:
+    # Use a profile (recommended)
+    default-profile: "balanced"
 
 documentation:
   formats:
     - markdown
     - html
+```
+
+### Model Selection Configuration
+
+```yaml
+ai:
+  models:
+    # Option 1: Use a profile (recommended)
+    default-profile: "balanced"  # lightweight, balanced, high-quality, high-end, maximum
+
+    # Option 2: Specify model directly (overrides profile)
+    # default-model: "qwen2.5-coder:14b"
+
+    # Auto-detect best available model
+    auto-detect: false
+
+    # Fallback chain if preferred model unavailable
+    fallback-order:
+      - "qwen2.5-coder:7b"
+      - "qwen2.5-coder:3b"
 ```
 
 ### Full Configuration Example
@@ -233,13 +277,45 @@ See [configuration.md](configuration.md) for complete reference.
 | Package Overviews | Summarize package contents |
 | Code Explanations | Explain complex code blocks |
 
-### Model Recommendations
+### Model Profiles
 
-| Model | Size | Quality | Speed |
-|-------|------|---------|-------|
-| `codellama:7b-instruct` | 4GB | Good | Fast |
-| `codellama:13b-instruct` | 8GB | Very Good | Medium |
-| `deepseek-coder:6.7b` | 4GB | Very Good | Fast |
+JavaSage provides hardware-optimized profiles for easy model selection:
+
+| Profile | Model | VRAM | RAM | Quality | Best For |
+|---------|-------|------|-----|---------|----------|
+| `lightweight` | qwen2.5-coder:3b | ~3 GB | 8 GB | ★★★☆☆ | Low-end hardware, fast |
+| `balanced` | qwen2.5-coder:7b | ~6 GB | 16 GB | ★★★★☆ | **Default** - Most users |
+| `high-quality` | qwen2.5-coder:14b | ~12 GB | 32 GB | ★★★★★ | Better documentation |
+| `high-end` | qwen3-coder:30b | ~18 GB | 32 GB | ★★★★★ | MoE, agentic tasks |
+| `maximum` | qwen2.5-coder:32b | ~24 GB | 64 GB | ★★★★★+ | Best possible quality |
+
+### Supported Models
+
+| Model | Family | VRAM | Context | Strengths |
+|-------|--------|------|---------|-----------|
+| `qwen2.5-coder:3b` | Qwen2.5 | ~3 GB | 32K | Fast, low-resource |
+| `qwen2.5-coder:7b` | Qwen2.5 | ~6 GB | 128K | Balanced, 88.4% HumanEval |
+| `qwen2.5-coder:14b` | Qwen2.5 | ~12 GB | 128K | High-quality |
+| `qwen2.5-coder:32b` | Qwen2.5 | ~24 GB | 128K | Maximum accuracy |
+| `qwen3-coder:30b` | Qwen3 | ~18 GB | 256K | MoE (3.3B active), agentic |
+| `deepseek-coder-v2:16b` | DeepSeek | ~12 GB | 128K | Strong reasoning |
+| `codellama:7b-instruct` | CodeLlama | ~5 GB | 16K | Legacy, stable |
+| `codellama:13b-instruct` | CodeLlama | ~8 GB | 16K | Legacy, mature |
+
+> **Note**: Qwen2.5-Coder achieves 88.4% on HumanEval benchmark, surpassing GPT-4 (87.1%)
+
+### Using Model Profiles
+
+```bash
+# Use a profile (recommended)
+javasage analyze --source ./project --model-profile high-quality
+
+# Specify model directly
+javasage analyze --source ./project --model qwen3-coder:30b
+
+# List available profiles
+javasage config --list-profiles
+```
 
 ### Disable AI Features
 
@@ -319,20 +395,22 @@ Error: Cannot connect to Ollama at http://localhost:11434
 #### "Model not found"
 
 ```
-Error: Model 'codellama:13b-instruct' not found
+Error: Model 'qwen2.5-coder:7b' not found
 ```
 
 **Solution:**
 ```bash
-ollama pull codellama:13b-instruct
+ollama pull qwen2.5-coder:7b
 ```
 
 #### "Out of memory"
 
 **Solution:**
-1. Use a smaller model (`codellama:7b-instruct`)
-2. Increase Java heap: `java -Xmx4g -jar javasage-cli.jar ...`
-3. Process fewer files at once with `--packages`
+1. Use a lighter model profile: `--model-profile lightweight`
+2. Or specify a smaller model: `--model qwen2.5-coder:3b`
+3. Increase Java heap: `java -Xmx4g -jar javasage-cli.jar ...`
+4. Process fewer files at once with `--packages`
+5. Check available profiles: `javasage config --list-profiles`
 
 #### "Parse error"
 
