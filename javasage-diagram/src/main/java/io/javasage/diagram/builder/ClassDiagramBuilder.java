@@ -3,7 +3,11 @@ package io.javasage.diagram.builder;
 import io.javasage.api.model.*;
 import io.javasage.diagram.common.DiagramBuilder;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**

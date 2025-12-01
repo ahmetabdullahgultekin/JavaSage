@@ -4,7 +4,11 @@ import io.javasage.api.plugin.JavaSagePlugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.ServiceLoader;
 
 /**
  * Loads JavaSage plugins using the Java ServiceLoader mechanism.

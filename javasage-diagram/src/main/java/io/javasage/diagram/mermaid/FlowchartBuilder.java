@@ -5,7 +5,8 @@ import io.javasage.api.model.ClassInfo;
 import io.javasage.api.model.MethodInfo;
 import io.javasage.diagram.common.DiagramBuilder;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Builds Mermaid flowchart diagrams.

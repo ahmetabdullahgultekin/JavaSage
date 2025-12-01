@@ -5,7 +5,14 @@ import io.javasage.api.model.ClassInfo;
 import io.javasage.api.model.PackageInfo;
 import io.javasage.diagram.common.DiagramBuilder;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 /**
