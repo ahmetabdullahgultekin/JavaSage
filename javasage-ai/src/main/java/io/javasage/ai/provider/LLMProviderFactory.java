@@ -1,5 +1,6 @@
 package io.javasage.ai.provider;
 
+import io.javasage.ai.cache.AIResponseCache;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -86,6 +87,29 @@ public class LLMProviderFactory {
     }
 
     /**
+     * Creates an OpenAI-compatible provider with custom configuration.
+     *
+     * @param endpoint the API endpoint
+     * @param apiKey   the API key (can be null for local deployments)
+     * @param model    the model to use
+     * @return the configured provider
+     */
+    public LLMProvider createOpenAI(String endpoint, String apiKey, String model) {
+        return new OpenAICompatibleProvider(endpoint, apiKey, model);
+    }
+
+    /**
+     * Wraps a provider with caching support.
+     *
+     * @param provider the underlying provider
+     * @param cache    the response cache
+     * @return the cached provider
+     */
+    public LLMProvider withCache(LLMProvider provider, AIResponseCache cache) {
+        return new CachedLLMProvider(provider, cache);
+    }
+
+    /**
      * Registers a custom provider.
      *
      * @param name     the provider name
@@ -129,7 +153,8 @@ public class LLMProviderFactory {
 
     private void registerBuiltInProviders() {
         providers.put("ollama", OllamaProvider::new);
+        providers.put("openai", OpenAICompatibleProvider::new);
         providers.put("mock", MockProvider::new);
-        log.debug("Registered built-in providers: ollama, mock");
+        log.debug("Registered built-in providers: ollama, openai, mock");
     }
 }
