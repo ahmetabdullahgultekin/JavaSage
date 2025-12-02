@@ -4,6 +4,8 @@ import io.javasage.cli.command.AnalyzeCommand;
 import io.javasage.cli.command.ConfigCommand;
 import io.javasage.cli.command.DiagramCommand;
 import io.javasage.cli.command.DocCommand;
+import io.javasage.cli.command.MetricsCommand;
+import io.javasage.cli.command.RulesCommand;
 import io.javasage.cli.command.VersionCommand;
 import io.javasage.cli.command.WatchCommand;
 import picocli.CommandLine;
@@ -30,6 +32,8 @@ import java.util.concurrent.Callable;
                 DiagramCommand.class,
                 DocCommand.class,
                 ConfigCommand.class,
+                MetricsCommand.class,
+                RulesCommand.class,
                 VersionCommand.class,
                 WatchCommand.class
         }
