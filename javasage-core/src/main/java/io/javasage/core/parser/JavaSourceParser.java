@@ -27,6 +27,7 @@ import io.javasage.api.model.PackageInfo;
 import io.javasage.api.model.ParameterInfo;
 import io.javasage.api.model.ProjectInfo;
 import io.javasage.api.service.CodeAnalyzer;
+import io.javasage.core.cache.ParseCache;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -60,12 +61,14 @@ public class JavaSourceParser implements CodeAnalyzer {
 
     private final JavaParser javaParser;
     private final Set<String> excludePatterns;
+    private final ParseCache cache;
+    private final boolean continueOnError;
 
     /**
      * Creates a new JavaSourceParser with default configuration.
      */
     public JavaSourceParser() {
-        this(ParserConfiguration.LanguageLevel.JAVA_21, Set.of());
+        this(ParserConfiguration.LanguageLevel.JAVA_21, Set.of(), null, true);
     }
 
     /**
@@ -75,10 +78,36 @@ public class JavaSourceParser implements CodeAnalyzer {
      * @param excludePatterns patterns of files to exclude
      */
     public JavaSourceParser(ParserConfiguration.LanguageLevel languageLevel, Set<String> excludePatterns) {
+        this(languageLevel, excludePatterns, null, true);
+    }
+
+    /**
+     * Creates a new JavaSourceParser with full configuration.
+     *
+     * @param languageLevel   the Java language level to parse
+     * @param excludePatterns patterns of files to exclude
+     * @param cache           optional parse cache for incremental analysis
+     * @param continueOnError whether to continue parsing other files if one fails
+     */
+    public JavaSourceParser(ParserConfiguration.LanguageLevel languageLevel,
+                           Set<String> excludePatterns,
+                           ParseCache cache,
+                           boolean continueOnError) {
         ParserConfiguration config = new ParserConfiguration();
         config.setLanguageLevel(languageLevel);
         this.javaParser = new JavaParser(config);
         this.excludePatterns = excludePatterns != null ? Set.copyOf(excludePatterns) : Set.of();
+        this.cache = cache;
+        this.continueOnError = continueOnError;
+    }
+
+    /**
+     * Gets the parse cache, if any.
+     *
+     * @return the cache, or null if caching is disabled
+     */
+    public ParseCache getCache() {
+        return cache;
     }
 
     @Override
@@ -98,22 +127,64 @@ public class JavaSourceParser implements CodeAnalyzer {
 
             Map<String, List<ClassInfo>> classessByPackage = new LinkedHashMap<>();
 
+            int cachedCount = 0;
+            int parsedCount = 0;
+            int errorCount = 0;
+
             for (Path file : javaFiles) {
                 try {
+                    // Check cache first
+                    if (cache != null) {
+                        List<ClassInfo> cachedClasses = cache.get(file);
+                        if (cachedClasses != null) {
+                            for (ClassInfo cls : cachedClasses) {
+                                classessByPackage.computeIfAbsent(cls.getPackageName(), k -> new ArrayList<>())
+                                        .add(cls);
+                            }
+                            cachedCount++;
+                            continue;
+                        }
+                    }
+
+                    // Parse the file
                     ParseResult<CompilationUnit> parseResult = javaParser.parse(file);
 
                     if (parseResult.isSuccessful() && parseResult.getResult().isPresent()) {
                         CompilationUnit cu = parseResult.getResult().get();
-                        processCompilationUnit(cu, file, classessByPackage);
+                        List<ClassInfo> parsedClasses = processCompilationUnitWithCache(cu, file, classessByPackage);
+
+                        // Store in cache
+                        if (cache != null && !parsedClasses.isEmpty()) {
+                            cache.put(file, parsedClasses);
+                        }
+                        parsedCount++;
                     } else {
-                        log.warn("Failed to parse {}: {}", file,
-                                parseResult.getProblems().stream()
-                                        .map(Object::toString)
-                                        .collect(Collectors.joining(", ")));
+                        errorCount++;
+                        String errorMsg = parseResult.getProblems().stream()
+                                .map(Object::toString)
+                                .collect(Collectors.joining(", "));
+                        log.warn("Failed to parse {}: {}", file, errorMsg);
+
+                        if (!continueOnError) {
+                            throw new ParseException("Failed to parse " + file + ": " + errorMsg);
+                        }
                     }
                 } catch (IOException e) {
+                    errorCount++;
                     log.warn("Error reading file {}: {}", file, e.getMessage());
+
+                    if (!continueOnError) {
+                        throw new ParseException("Error reading file: " + file, e);
+                    }
                 }
+            }
+
+            // Log cache statistics
+            if (cache != null) {
+                log.info("Parse statistics: {} cached, {} parsed, {} errors. {}",
+                        cachedCount, parsedCount, errorCount, cache.getStatistics());
+            } else {
+                log.info("Parse statistics: {} parsed, {} errors", parsedCount, errorCount);
             }
 
             // Build package structure
@@ -197,6 +268,11 @@ public class JavaSourceParser implements CodeAnalyzer {
 
     private void processCompilationUnit(CompilationUnit cu, Path file,
                                         Map<String, List<ClassInfo>> classessByPackage) {
+        processCompilationUnitWithCache(cu, file, classessByPackage);
+    }
+
+    private List<ClassInfo> processCompilationUnitWithCache(CompilationUnit cu, Path file,
+                                                            Map<String, List<ClassInfo>> classessByPackage) {
         String packageName = cu.getPackageDeclaration()
                 .map(pd -> pd.getName().asString())
                 .orElse("");
@@ -212,6 +288,8 @@ public class JavaSourceParser implements CodeAnalyzer {
 
         classessByPackage.computeIfAbsent(packageName, k -> new ArrayList<>())
                 .addAll(classesInFile);
+
+        return classesInFile;
     }
 
     private ClassInfo parseTypeDeclaration(TypeDeclaration<?> type, String packageName) {
