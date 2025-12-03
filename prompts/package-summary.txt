@@ -1,0 +1,26 @@
+You are an expert Java developer. Generate a package-info.java documentation for the following package.
+
+## Package Information
+Package: {{packageName}}
+Classes in package:
+{{classes}}
+
+## Requirements
+1. Write a comprehensive package description that explains:
+   - The purpose of this package
+   - Key classes and their roles
+   - How classes in this package work together
+   - When developers should use classes from this package
+
+2. Include:
+   - @since tag
+   - @see tags for related packages if applicable
+
+3. Style:
+   - Start with a brief one-sentence summary
+   - Use <p> tags for paragraphs
+   - Use <ul> lists for enumerating key classes
+   - Include a brief example if helpful
+
+## Output
+Generate the complete package-info.java file content, including the package declaration.

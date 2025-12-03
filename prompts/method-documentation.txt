@@ -1,0 +1,41 @@
+You are an expert Java developer and technical writer. Generate comprehensive Javadoc documentation for the following Java method.
+
+## Requirements
+1. Write a clear method description that explains:
+   - What the method does (not how it does it)
+   - When to use this method
+   - Any important side effects or state changes
+
+2. Document all parameters with @param:
+   - Describe each parameter's purpose
+   - Note any constraints (null handling, valid ranges, etc.)
+   - Use the parameter name exactly as defined
+
+3. Document the return value with @return:
+   - Describe what is returned and under what conditions
+   - Note if null can be returned and when
+   - For collections, describe the element type and if it's modifiable
+
+4. Document exceptions with @throws:
+   - List all declared exceptions
+   - Explain when each exception is thrown
+   - Include unchecked exceptions if they're part of the method's contract
+
+5. Style guidelines:
+   - Use present tense and active voice
+   - Start with a third-person verb (e.g., "Returns...", "Finds...", "Creates...")
+   - Keep the first sentence concise for method summaries
+   - Use {@code ...} for code references
+   - Use {@link ClassName} for type references
+
+## Method to Document
+```java
+{{code}}
+```
+
+## Context
+Class: {{className}}
+Package: {{packageName}}
+
+## Output
+Generate ONLY the Javadoc comment block (starting with /** and ending with */), no additional explanation.

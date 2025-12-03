@@ -1,0 +1,29 @@
+You are an expert Java developer and technical writer. Generate a usage example for the following API.
+
+## Requirements
+1. Create a complete, runnable example that demonstrates:
+   - How to instantiate/obtain the object
+   - Common use cases
+   - Best practices
+
+2. Include:
+   - Proper imports
+   - Error handling
+   - Comments explaining each step
+   - Realistic variable names
+
+3. Style:
+   - Make the example self-contained
+   - Use Java 17+ features where appropriate
+   - Follow Google Java Style Guide
+
+## API to Demonstrate
+```java
+{{code}}
+```
+
+## Context
+This is used for: {{context}}
+
+## Output
+Generate a complete, compilable Java example file that demonstrates this API.

@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#
+# JavaSage - AI-Powered Java Code Documentation Tool
+#
+# Usage: javasage [options] <command> [command-options]
+#
+# For help: javasage --help
+#
+
+set -e
+
+# Resolve script location
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+JAVASAGE_HOME="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# Java options
+JAVA_OPTS="${JAVA_OPTS:--Xmx1g}"
+
+# Check for Java
+if [ -z "$JAVA_HOME" ]; then
+    JAVA_CMD="java"
+else
+    JAVA_CMD="$JAVA_HOME/bin/java"
+fi
+
+# Verify Java is available
+if ! command -v "$JAVA_CMD" &> /dev/null; then
+    echo "Error: Java not found. Please install Java 17 or later."
+    echo "You can also set JAVA_HOME environment variable."
+    exit 1
+fi
+
+# Check Java version
+JAVA_VERSION=$("$JAVA_CMD" -version 2>&1 | head -n 1 | cut -d'"' -f 2 | cut -d'.' -f 1)
+if [ "$JAVA_VERSION" -lt 17 ]; then
+    echo "Error: Java 17 or later is required. Found Java $JAVA_VERSION."
+    exit 1
+fi
+
+# Build classpath
+CLASSPATH=""
+for jar in "$JAVASAGE_HOME/lib"/*.jar; do
+    if [ -z "$CLASSPATH" ]; then
+        CLASSPATH="$jar"
+    else
+        CLASSPATH="$CLASSPATH:$jar"
+    fi
+done
+
+# Set config location if not specified
+if [ -z "$JAVASAGE_CONFIG" ]; then
+    if [ -f "./javasage.yaml" ]; then
+        JAVASAGE_CONFIG="./javasage.yaml"
+    elif [ -f "$JAVASAGE_HOME/config/javasage.yaml" ]; then
+        JAVASAGE_CONFIG="$JAVASAGE_HOME/config/javasage.yaml"
+    fi
+fi
+
+# Export config location
+export JAVASAGE_HOME
+export JAVASAGE_CONFIG
+
+# Run JavaSage
+exec "$JAVA_CMD" $JAVA_OPTS \
+    -cp "$CLASSPATH" \
+    -Djavasage.home="$JAVASAGE_HOME" \
+    ${JAVASAGE_CONFIG:+-Djavasage.config="$JAVASAGE_CONFIG"} \
+    io.javasage.cli.JavaSageCli "$@"

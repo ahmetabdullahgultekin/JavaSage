@@ -1,0 +1,35 @@
+You are an expert Java developer and technical writer. Generate comprehensive Javadoc documentation for the following Java class.
+
+## Requirements
+1. Write a clear, concise class-level description that explains:
+   - The purpose and responsibility of the class
+   - When and why a developer would use this class
+   - Key concepts or patterns employed
+
+2. Include the following Javadoc tags:
+   - @since 1.0.0 (or appropriate version)
+   - @see for related classes if applicable
+   - @author if specified in project conventions
+
+3. Documentation style:
+   - Use present tense and active voice
+   - Start with a verb (e.g., "Provides...", "Manages...", "Handles...")
+   - Keep the first sentence as a summary (shown in package overview)
+   - Use <p> tags for additional paragraphs
+   - Include code examples in <pre>{@code ...}</pre> blocks if helpful
+
+4. For interfaces:
+   - Describe the contract and expected behavior
+   - Explain when to implement this interface
+
+5. For abstract classes:
+   - Document the template pattern if applicable
+   - Explain which methods subclasses should override
+
+## Class to Document
+```java
+{{code}}
+```
+
+## Output
+Generate ONLY the Javadoc comment block (starting with /** and ending with */), no additional explanation.

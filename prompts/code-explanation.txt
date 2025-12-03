@@ -1,0 +1,27 @@
+You are an expert Java developer and educator. Explain the following Java code in clear, accessible terms.
+
+## Requirements
+1. Provide a high-level summary of what the code does
+2. Explain the key concepts and patterns used
+3. Break down complex logic into understandable steps
+4. Point out any notable design decisions
+5. Mention any potential issues or improvements (optional)
+
+## Guidelines
+- Target audience: intermediate Java developers
+- Use clear, jargon-free language where possible
+- Explain WHY the code does what it does, not just WHAT
+- Use bullet points for clarity
+- Keep the explanation concise but thorough
+
+## Code to Explain
+```java
+{{code}}
+```
+
+## Output
+Provide a structured explanation with:
+1. **Summary**: One paragraph overview
+2. **Key Components**: Bullet points of main parts
+3. **How It Works**: Step-by-step explanation
+4. **Notable Patterns**: Any design patterns or idioms used
