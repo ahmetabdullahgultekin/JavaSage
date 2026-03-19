@@ -73,7 +73,7 @@
 
         <!-- Test Dependency Versions -->
         <junit.version>5.11.2</junit.version>
-        <assertj.version>3.26.3</assertj.version>
+        <assertj.version>3.27.7</assertj.version>
         <mockito.version>5.14.1</mockito.version>
 
         <!-- Plugin Versions -->
