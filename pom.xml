@@ -62,7 +62,7 @@
 
         <!-- Dependency Versions -->
         <javaparser.version>3.26.2</javaparser.version>
-        <picocli.version>4.7.6</picocli.version>
+        <picocli.version>4.7.7</picocli.version>
         <plantuml.version>1.2024.7</plantuml.version>
         <snakeyaml.version>2.3</snakeyaml.version>
         <okhttp.version>4.12.0</okhttp.version>
